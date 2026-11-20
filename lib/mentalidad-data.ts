@@ -205,3 +205,23 @@ export const ACTIVIDADES: Actividad[] = [
       'Es el marcador que sí controlas. En un negocio donde las ventas tardan, medir aprendizaje en vez de facturación es lo que sostiene el ritmo las primeras semanas.',
   },
 ];
+
+// Los videos obligatorios de la pestaña "Videos". Las URLs viven en
+// lib/videos-lecciones.ts (clave 'mentalidad-ganadora/videos'); aquí va lo que
+// se muestra de cada uno. La clave es el id de YouTube.
+export interface VideoMentalidad {
+  titulo: string;
+  canal: string;
+}
+
+export const VIDEOS_MENTALIDAD: Record<string, VideoMentalidad> = {
+  YeA52bPMTbY: { titulo: 'Dios no te dará dinero hasta que cambies esto', canal: 'Andrés Caminos' },
+  LmZtSFlL9Ks: { titulo: 'Cómo reprogramar tu mente para tener éxito en Dropshipping', canal: 'Julian Cides' },
+  j12fZUEk22g: { titulo: 'Cómo una mente INQUEBRANTABLE me hizo rico a los 21 años', canal: 'Julian Cides' },
+  soLf2EV0etI: { titulo: 'Las 3 Creencias que debes Eliminar para hacerte RICO', canal: 'Andrés Caminos' },
+};
+
+/** El id de 11 caracteres de una URL de YouTube (youtu.be o youtube.com). */
+export function idYoutube(url: string): string | null {
+  return url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/)?.[1] ?? null;
+}

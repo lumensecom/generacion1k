@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, CalendarClock, LifeBuoy, PlayCircle, Workflow } from 'lucide-react';
+import { AlertTriangle, ArrowRight, BookOpen, CalendarClock, LifeBuoy, Pill, PlayCircle, Workflow } from 'lucide-react';
 import { requireSession } from '@/app/portal/actions';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { RitmoSemanal } from '@/components/portal/RitmoSemanal';
@@ -108,6 +108,25 @@ export default async function InicioPage() {
         </Link>
       )}
 
+      {/* La mentalidad es lo primero y no se negocia: tiene su propio aviso. */}
+      <Link
+        href="/portal/modulos/mentalidad-ganadora"
+        className="group mb-7 flex items-center gap-4 rounded-2xl border border-brand-yellow/30 bg-brand-yellow/[0.06] px-6 py-4 transition-colors hover:border-brand-yellow/60"
+      >
+        <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-brand-yellow/15 text-brand-yellow">
+          <AlertTriangle className="h-5 w-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-brand-yellow">
+            Obligatorio
+          </span>
+          <span className="mt-0.5 block text-[14.5px] font-bold leading-snug">
+            Mira los 4 videos de mentalidad antes de seguir. Es lo que decide si sigues en la semana 6.
+          </span>
+        </span>
+        <ArrowRight className="h-5 w-5 flex-shrink-0 text-brand-yellow transition-transform group-hover:translate-x-1" />
+      </Link>
+
       {recorrido && (
         <div className="mb-7">
           <RecorridoMentoria recorrido={recorrido} nombre={nombre} />
@@ -140,13 +159,20 @@ export default async function InicioPage() {
         <h2 className="mb-4 font-display text-xl font-extrabold tracking-tight">
           A dónde ir
         </h2>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           <Atajo
             href="/portal/modulos"
             icono={BookOpen}
             color="#A855F7"
             titulo="Módulos"
             pie="Las clases, en orden"
+          />
+          <Atajo
+            href="/portal/pildoras"
+            icono={Pill}
+            color="#10B981"
+            titulo="Píldoras"
+            pie="Lo técnico: anuncios y escala"
           />
           <Atajo
             href="/portal/frameworks"

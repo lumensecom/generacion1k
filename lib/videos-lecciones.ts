@@ -13,9 +13,15 @@
 
 export const VIDEOS_LECCIONES: Record<string, string[]> = {
   // ---- 2 · Mentalidad ganadora ----
-  // Pestaña "Videos" de ese módulo. Vacío mientras Juan elige cuáles: la
-  // pantalla lo dice y manda a los principios, que es lo que de verdad se usa.
-  'mentalidad-ganadora/videos': [],
+  // Pestaña "Videos" de ese módulo: obligatorios, en orden.
+  'mentalidad-ganadora/videos': [
+    // Los cuatro son obligatorios y se ven en este orden. Los títulos y los
+    // canales viven en lib/mentalidad-data.ts (VIDEOS_MENTALIDAD).
+    'https://youtu.be/YeA52bPMTbY',
+    'https://youtu.be/LmZtSFlL9Ks',
+    'https://youtu.be/j12fZUEk22g',
+    'https://youtu.be/soLf2EV0etI',
+  ],
 
   // ---- 1 · Mentalidad ----
   'mentalidad-pce/que-es-el-modelo-pce-y-por-que-funciona-en-colom': [

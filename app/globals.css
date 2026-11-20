@@ -3,11 +3,80 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
   * {
     @apply border-border;
   }
   body {
     @apply bg-bg-primary text-text-primary;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'kern', 'liga';
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid rgba(168, 85, 247, 0.7);
+    outline-offset: 2px;
+  }
+  /* Barras de desplazamiento finas y del mismo tono que el fondo. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2f2f3b transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #2f2f3b;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* La etiqueta pequeña que va sobre cada título del portal. */
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-brand-purpleLight;
+  }
+
+  /* El fondo de todas las pantallas del portal: una sola luz arriba y una
+     retícula casi invisible. Reemplaza a los orbes flotantes, que movían la
+     pantalla sin decir nada. */
+  .app-backdrop {
+    background:
+      radial-gradient(60% 40% at 50% -8%, rgba(124, 58, 237, 0.13), transparent 70%),
+      radial-gradient(40% 30% at 100% 0%, rgba(236, 72, 153, 0.05), transparent 70%);
+  }
+  .app-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(70% 55% at 50% 0%, #000, transparent 75%);
+    mask-image: radial-gradient(70% 55% at 50% 0%, #000, transparent 75%);
+  }
+  .app-backdrop-light {
+    background:
+      radial-gradient(60% 36% at 50% -8%, rgba(124, 58, 237, 0.08), transparent 70%);
+  }
+
+  /* Superficie estándar: opaca, con borde de un píxel y un reflejo arriba. */
+  .surface {
+    @apply rounded-2xl border border-border bg-bg-card shadow-card;
+  }
+  .surface-hover {
+    @apply transition-colors duration-200 hover:border-border-strong;
   }
 }
 

@@ -24,19 +24,19 @@ export function RevealCard({
       className={cn(
         'rounded-2xl border',
         light
-          ? 'border-light-border bg-light-card shadow-[0_10px_26px_rgba(20,20,60,0.06)]'
-          : 'border-border bg-bg-card shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_14px_34px_rgba(0,0,0,0.3)]',
+          ? 'border-light-border bg-light-card shadow-[0_1px_2px_rgba(20,20,60,0.05)]'
+          : 'border-border bg-bg-card shadow-card',
         className
       )}
-      initial={{ opacity: 0, y: 24, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] }}
       whileHover={
         hover
           ? light
-            ? { y: -4, borderColor: 'rgba(124,58,237,0.45)', boxShadow: '0 16px 36px rgba(124,58,237,0.12)' }
-            : { y: -4, borderColor: 'rgba(124,58,237,0.5)' }
+            ? { y: -2, borderColor: 'rgba(124,58,237,0.5)', boxShadow: '0 12px 28px rgba(20,20,60,0.08)' }
+            : { y: -2, borderColor: '#2F2F3B' }
           : undefined
       }
     >

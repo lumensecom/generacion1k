@@ -3,15 +3,15 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-display font-bold transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purpleLight/50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-display font-bold tracking-tight transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purpleLight/50',
   {
     variants: {
       variant: {
         primary:
-          'bg-brand-yellow text-black shadow-[0_10px_30px_rgba(245,158,11,0.18)] hover:bg-brand-yellowHover hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(245,158,11,0.4)]',
+          'bg-brand-yellow text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_1px_2px_rgba(0,0,0,0.4)] hover:bg-brand-yellowHover',
         ghost:
-          'border border-brand-purple/45 text-white hover:border-brand-purpleLight hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(124,58,237,0.15)]',
-        subtle: 'bg-white/5 text-white border border-border hover:border-brand-purple/50',
+          'border border-border-strong text-white hover:border-brand-purpleLight/60 hover:bg-white/[0.03]',
+        subtle: 'bg-bg-raised text-white border border-border hover:border-border-strong',
         danger: 'bg-brand-danger/15 text-brand-danger border border-brand-danger/40 hover:bg-brand-danger/25',
         link: 'text-brand-purpleLight underline-offset-4 hover:underline p-0 h-auto font-medium',
       },

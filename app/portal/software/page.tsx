@@ -45,10 +45,10 @@ export default async function SoftwarePage() {
 function Encabezado() {
   return (
     <div className="mb-10 text-center">
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-purple/30 bg-brand-purple/10 px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-brand-purpleLight">
-        <Sparkles className="h-3 w-3" /> Software 1K
+      <span className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-bg-card px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-brand-purpleLight">
+        <Sparkles className="h-3 w-3" /> Software 1K · El cerebro de tu ecommerce
       </span>
-      <h1 className="mx-auto mt-4 max-w-2xl font-display text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-[42px]">
+      <h1 className="mx-auto mt-5 max-w-2xl font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-[46px]">
         Tu negocio, <span className="accent-text">en un solo tablero</span>
       </h1>
       <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-text-secondary">

@@ -10,12 +10,14 @@ const config: Config = {
     extend: {
       colors: {
         bg: {
-          primary: '#0A0A0A',
-          secondary: '#101014',
-          card: '#16161C',
+          primary: '#08080B',
+          secondary: '#0D0D12',
+          card: '#111117',
+          raised: '#17171F',
         },
         border: {
-          DEFAULT: '#26262E',
+          DEFAULT: '#22222B',
+          strong: '#2F2F3B',
         },
         brand: {
           purple: '#7C3AED',
@@ -33,7 +35,7 @@ const config: Config = {
           muted: '#75757F',
         },
         light: {
-          bg: '#F5F5F8',
+          bg: '#F4F4F7',
           card: '#FFFFFF',
           border: '#E6E6EE',
           text: '#101016',
@@ -47,8 +49,18 @@ const config: Config = {
         serif: ['var(--font-playfair)', 'serif'],
         mono: ['var(--font-jetbrains)', 'monospace'],
       },
+      // Radios más cerrados que los de Tailwind por defecto: tarjetas y botones
+      // más sólidos, menos "burbuja". Cambia en un solo sitio todo el portal.
       borderRadius: {
+        lg: '0.5rem',
+        xl: '0.625rem',
+        '2xl': '0.875rem',
+        '3xl': '1.125rem',
         xl2: '1.25rem',
+      },
+      boxShadow: {
+        card: 'inset 0 1px 0 rgba(255,255,255,0.035), 0 1px 2px rgba(0,0,0,0.5)',
+        raised: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 24px -8px rgba(0,0,0,0.6)',
       },
       keyframes: {
         orbFloat: {

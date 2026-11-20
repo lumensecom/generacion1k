@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion';
 import { TypewriterText } from '@/components/animated/TypewriterText';
-import { FloatingOrb } from '@/components/animated/FloatingOrb';
 
 export function ModuleHero({
   title,
@@ -22,13 +21,12 @@ export function ModuleHero({
   accentColor: string;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border bg-bg-card px-6 py-10 sm:px-10 sm:py-14">
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-bg-card px-6 py-10 shadow-card sm:px-10 sm:py-12">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute -left-16 -top-16 h-64 w-64 rounded-full blur-[80px]"
-          style={{ backgroundColor: `${accentColor}33` }}
+          className="absolute -left-24 -top-24 h-72 w-72 rounded-full blur-[90px]"
+          style={{ backgroundColor: `${accentColor}26` }}
         />
-        <FloatingOrb color="pink" size={220} style={{ bottom: '-10%', right: '-4%', opacity: 0.4 }} delay={2} />
       </div>
 
       <div className="relative z-10">
