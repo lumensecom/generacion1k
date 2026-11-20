@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Manrope, Playfair_Display, JetBrains_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, Inter, Playfair_Display, JetBrains_Mono } from 'next/font/google';
 import { Toaster } from 'sonner';
 import './globals.css';
 
@@ -7,10 +7,20 @@ import './globals.css';
 // sirven como HTML estático crudo desde app/route.ts y app/programa/route.ts
 // y nunca entran al árbol de React, así que el sitio público no cambia en nada.
 
-const manrope = Manrope({
+// Títulos en Plus Jakarta Sans (geométrica, firme) y texto corrido en Inter
+// (la más legible en pantalla). El serif italic queda solo para el módulo de
+// mentalidad.
+const display = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-manrope',
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const body = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-body',
   display: 'swap',
 });
 
@@ -46,7 +56,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${manrope.variable} ${playfair.variable} ${jetbrains.variable}`}>
+    <html lang="es" className={`${display.variable} ${body.variable} ${playfair.variable} ${jetbrains.variable}`}>
       <body className="bg-bg-primary font-body text-text-primary antialiased">
         {children}
         <Toaster theme="dark" position="top-center" richColors />

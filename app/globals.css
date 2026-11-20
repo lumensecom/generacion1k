@@ -82,10 +82,10 @@
 
 @layer utilities {
   .accent-text {
-    font-family: var(--font-playfair);
-    font-style: italic;
-    font-weight: 600;
-    background: linear-gradient(120deg, #fff 10%, #A855F7 55%, #EC4899 100%);
+    font-family: inherit;
+    font-style: normal;
+    font-weight: inherit;
+    background: linear-gradient(120deg, #FDE68A 0%, #F5C518 45%, #F59E0B 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -93,10 +93,10 @@
   }
 
   .accent-text-light {
-    font-family: var(--font-playfair);
-    font-style: italic;
-    font-weight: 600;
-    background: linear-gradient(120deg, #101016 5%, #7C3AED 50%, #EC4899 100%);
+    font-family: inherit;
+    font-style: normal;
+    font-weight: inherit;
+    background: linear-gradient(120deg, #B45309 0%, #D97706 55%, #7C3AED 130%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -117,4 +117,22 @@
 ::selection {
   background: #7C3AED;
   color: #fff;
+}
+
+/* El formulario de acceso vive sobre un panel claro: los campos y las
+   etiquetas oscuros del portal se invierten aquí, sin tocar los componentes. */
+.login-light label {
+  color: #4b4b58;
+}
+.login-light input {
+  background: #fff;
+  color: #101016;
+  border-color: #d9d9e3;
+}
+.login-light input::placeholder {
+  color: #9a9aa8;
+}
+.login-light input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
 }

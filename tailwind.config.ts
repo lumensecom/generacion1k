@@ -44,8 +44,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ['var(--font-manrope)', 'sans-serif'],
-        body: ['var(--font-manrope)', 'sans-serif'],
+        display: ['var(--font-display)', 'sans-serif'],
+        body: ['var(--font-body)', 'sans-serif'],
         serif: ['var(--font-playfair)', 'serif'],
         mono: ['var(--font-jetbrains)', 'monospace'],
       },

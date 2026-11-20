@@ -29,7 +29,7 @@ export function AccessGate() {
   }
 
   return (
-    <div className="w-full max-w-md">
+    <div className="login-light w-full max-w-md">
       <div className="mb-6 flex justify-center gap-6">
         <button
           type="button"
@@ -39,8 +39,8 @@ export function AccessGate() {
           }}
           className={`flex items-center gap-1.5 border-b-2 pb-2 text-sm font-bold transition-colors ${
             portalRole === 'student'
-              ? 'border-brand-purple text-white'
-              : 'border-transparent text-text-muted hover:text-text-secondary'
+              ? 'border-brand-purple text-light-text'
+              : 'border-transparent text-light-muted hover:text-light-text2'
           }`}
         >
           <GraduationCap className="h-4 w-4" /> Soy estudiante
@@ -53,8 +53,8 @@ export function AccessGate() {
           }}
           className={`flex items-center gap-1.5 border-b-2 pb-2 text-sm font-bold transition-colors ${
             portalRole === 'admin'
-              ? 'border-brand-yellow text-white'
-              : 'border-transparent text-text-muted hover:text-text-secondary'
+              ? 'border-brand-yellow text-light-text'
+              : 'border-transparent text-light-muted hover:text-light-text2'
           }`}
         >
           <ShieldCheck className="h-4 w-4" /> Soy admin
@@ -99,7 +99,7 @@ export function AccessGate() {
               />
             </div>
 
-            {error && <p className="text-sm font-medium text-brand-danger">{error}</p>}
+            {error && <p className="text-sm font-medium text-red-600">{error}</p>}
 
             <Button type="submit" variant="primary" size="lg" className="w-full" disabled={pending}>
               {pending ? 'Entrando…' : 'Entrar como admin'}
@@ -114,7 +114,7 @@ export function AccessGate() {
             exit={{ opacity: 0, x: 16 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="mb-8 flex justify-center gap-1 rounded-xl border border-white/10 bg-white/5 p-1">
+            <div className="mb-8 flex justify-center gap-1 rounded-xl border border-light-border bg-[#ECECF2] p-1">
               <button
                 type="button"
                 onClick={() => {
@@ -122,7 +122,7 @@ export function AccessGate() {
                   setError(null);
                 }}
                 className={`flex-1 rounded-lg py-2.5 text-sm font-bold transition-colors ${
-                  mode === 'password' ? 'bg-brand-purple text-white' : 'text-text-secondary hover:text-white'
+                  mode === 'password' ? 'bg-brand-purple text-white shadow-sm' : 'text-light-text2 hover:text-light-text'
                 }`}
               >
                 Mi cuenta
@@ -134,7 +134,7 @@ export function AccessGate() {
                   setError(null);
                 }}
                 className={`flex-1 rounded-lg py-2.5 text-sm font-bold transition-colors ${
-                  mode === 'code' ? 'bg-brand-purple text-white' : 'text-text-secondary hover:text-white'
+                  mode === 'code' ? 'bg-brand-purple text-white shadow-sm' : 'text-light-text2 hover:text-light-text'
                 }`}
               >
                 Tengo clave de acceso
@@ -177,12 +177,12 @@ export function AccessGate() {
                       required
                       autoComplete="current-password"
                     />
-                    <p className="text-xs text-text-muted">
+                    <p className="text-xs text-light-muted">
                       Juan te la envió al crear tu cuenta. Si la perdiste, escríbele y te genera otra.
                     </p>
                   </div>
 
-                  {error && <p className="text-sm font-medium text-brand-danger">{error}</p>}
+                  {error && <p className="text-sm font-medium text-red-600">{error}</p>}
 
                   <Button type="submit" variant="primary" size="lg" className="w-full" disabled={pending}>
                     {pending ? 'Entrando…' : 'Entrar al portal'}
@@ -214,7 +214,7 @@ export function AccessGate() {
                     <Input id="code" name="code" placeholder="GEN1K-2026" required autoComplete="off" />
                   </div>
 
-                  {error && <p className="text-sm font-medium text-brand-danger">{error}</p>}
+                  {error && <p className="text-sm font-medium text-red-600">{error}</p>}
 
                   <Button type="submit" variant="primary" size="lg" className="w-full" disabled={pending}>
                     {pending ? 'Entrando…' : 'Entrar al portal'}

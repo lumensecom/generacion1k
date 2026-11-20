@@ -17,6 +17,7 @@ import {
   Pill,
 } from 'lucide-react';
 import { logoutAction } from '@/app/portal/actions';
+import { Logo } from '@/components/portal/Logo';
 import { cn } from '@/lib/utils';
 
 const links = [
@@ -38,13 +39,12 @@ export function PortalNav({ name, role }: { name: string; role: 'student' | 'adm
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-bg-primary/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-5 px-5 sm:px-8">
-        <Link href="/portal/inicio" className="flex flex-shrink-0 items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-brand-purple font-display text-[11px] font-extrabold tracking-tight text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]">
-            1K
-          </span>
-          <span className="hidden font-display text-[13.5px] font-extrabold tracking-tight sm:inline">
-            Generación <span className="text-text-muted">Elite</span>
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-5 px-5 sm:px-8">
+        <Link href="/portal/inicio" className="flex flex-shrink-0 items-center gap-3" aria-label="Inicio">
+          <Logo className="h-10" />
+          <span className="hidden h-5 w-px bg-white/15 sm:block" />
+          <span className="hidden font-display text-[13px] font-bold tracking-tight text-text-secondary sm:inline">
+            Generación Elite
           </span>
         </Link>
 
