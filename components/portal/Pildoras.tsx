@@ -92,6 +92,11 @@ export function Pildoras() {
                       {m.titulo}
                     </h2>
                     <p className="mt-1 max-w-xl text-[13.5px] leading-relaxed text-light-muted">{m.nota}</p>
+                    {m.fuente && (
+                      <p className="mt-1 font-mono text-[10.5px] uppercase tracking-wider text-light-muted">
+                        Fuente · {m.fuente}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <span className="font-mono text-[11px] uppercase tracking-wider text-light-muted">
@@ -127,6 +132,7 @@ export function Pildoras() {
                         <span className="min-w-0 flex-1">
                           <span className="block text-[14.5px] font-bold leading-snug text-light-text">{p.titulo}</span>
                           <span className="mt-1 block text-[12.5px] leading-snug text-light-muted">
+                            {p.canal ? `${p.canal} · ${p.duracion} · ` : ''}
                             {p.cuando}
                           </span>
                         </span>
@@ -158,12 +164,22 @@ export function Pildoras() {
                             </button>
                           </div>
                           <div>
-                            <p className="text-[14px] leading-relaxed text-light-text">{p.resumen}</p>
-                            <h3 className="mt-5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-brand-purple">
-                              Qué te llevas
-                            </h3>
+                            {p.canal && (
+                              <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-light-muted">
+                                {p.canal}
+                                {p.duracion ? ` · ${p.duracion}` : ''}
+                              </p>
+                            )}
+                            <p className={cn('text-[14px] leading-relaxed text-light-text', p.canal && 'mt-2')}>
+                              {p.resumen ?? p.cuando}
+                            </p>
+                            {p.aprenderas && (
+                              <h3 className="mt-5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-brand-purple">
+                                Qué te llevas
+                              </h3>
+                            )}
                             <ul className="mt-3 space-y-2.5">
-                              {p.aprenderas.map((a) => (
+                              {(p.aprenderas ?? []).map((a) => (
                                 <li
                                   key={a}
                                   className="flex gap-2.5 text-[13.5px] leading-snug text-light-text2"
@@ -186,7 +202,7 @@ export function Pildoras() {
       </div>
 
       <p className="mt-12 text-center text-[12px] leading-relaxed text-light-muted">
-        Material de {FUENTE_PILDORAS.nombre}, publicado en{' '}
+        Material de terceros, con crédito a su fuente. Los módulos 01 a 03 son de {FUENTE_PILDORAS.nombre}, publicadas en{' '}
         <a
           href={FUENTE_PILDORAS.url}
           target="_blank"

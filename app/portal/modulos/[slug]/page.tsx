@@ -5,6 +5,8 @@ import { requireSession } from '@/app/portal/actions';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { ModuleTabsClient } from '@/components/portal/ModuleTabsClient';
 import { MentalidadGanadora } from '@/components/portal/MentalidadGanadora';
+import { ModuloVideos } from '@/components/portal/ModuloVideos';
+import { MODULOS_VIDEOS } from '@/lib/modulos-videos';
 import { videosDeLeccion } from '@/lib/videos-lecciones';
 import { ModuleHero } from '@/components/animated/ModuleHero';
 import { getModuleContent } from '@/lib/modules-content';
@@ -90,6 +92,10 @@ export default async function ModuloDetailPage({ params }: { params: { slug: str
         // Este módulo tiene su propia cara: no se consume como los otros, así
         // que no pasa por las cuatro pestañas de siempre.
         <MentalidadGanadora videos={videosDeLeccion('mentalidad-ganadora', 'videos')} />
+      ) : MODULOS_VIDEOS[mod.slug] ? (
+        // Dropkiller y Problemáticas y avatares: módulos de consulta hechos de
+        // video, sin teoría ni test (ver lib/modulos-videos.ts).
+        <ModuloVideos config={MODULOS_VIDEOS[mod.slug]} />
       ) : (
         <ModuleTabsClient
           module={mod}

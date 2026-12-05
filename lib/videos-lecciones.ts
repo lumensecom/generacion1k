@@ -25,24 +25,34 @@ export const VIDEOS_LECCIONES: Record<string, string[]> = {
 
   // ---- 1 · Mentalidad ----
   'mentalidad-pce/que-es-el-modelo-pce-y-por-que-funciona-en-colom': [
+    // Matías Cardozo — "Guía Completa de cómo empezar en DROPSHIPPING BRANDED".
+    // Es de drop branded, pero todo se aplica igual al catálogo público: va
+    // primero porque es la mejor puerta de entrada para quien empieza.
+    'https://youtu.be/UBFTOuNJ_Qs',
     // Antonia Villa — "Paso a Paso para ganar $10.000 con Ecommerce"
     'https://youtu.be/R7KaudCaym4',
   ],
   'mentalidad-pce/los-3-tipos-de-emprendedores': [
     // Juan Herrera — "$300.000 USD en 30 días con Dropshipping en LATAM"
     'https://youtu.be/_vAgTPB4kNw',
+    // "Cómo Emprender y Trabajar al Mismo Tiempo sin Morir en el Intento"
+    'https://youtu.be/1q45zibYSfA',
   ],
 
   // ---- 2 · Producto ganador ----
   'producto-ganador/el-framework-para-elegir-tu-producto-ganador': [
     // Antonia Villa — "Cómo Encontrar Productos Ganadores para Dropshipping 2026"
     'https://youtu.be/o59LjuQ_KSw',
+    // "Las Mejores Plataformas para Encontrar Productos Ganadores de Dropshipping en 2026"
+    'https://youtu.be/Ku2ic4WT-Sc',
   ],
 
   // ---- 3 · Shopify ----
   'setup-shopify/creacion-de-cuenta': [
     // Marc Verdú — "Cómo Hacer Desde Cero una Tienda de Shopify Dropshipping"
     'https://youtu.be/Dh__yIvnEUM',
+    // "Cómo Armar una Tienda de Dropshipping en 30 Minutos con SOLO 6 Pasos"
+    'https://youtu.be/LFUY5UF-KF4',
   ],
   // El mismo capítulo cubre nombre, logo y dominio, así que va en las dos.
   'setup-shopify/logo': [
@@ -131,6 +141,8 @@ export const VIDEOS_LECCIONES: Record<string, string[]> = {
   'escalado/las-6-reglas-de-oro': [
     // Antonia Villa — "Cap. 9: Cómo hacer campañas de Facebook efectivas"
     'https://youtu.be/QqejXMoUf2k',
+    // "Las Métricas Claves para Vivir del Dropshipping con 3 Expertos"
+    'https://youtu.be/mbJW3ogL_lA',
   ],
   'escalado/cuando-pausar-un-creativo': [
     // Felipe Vergara — "Cómo OPTIMIZAR tus campañas · Auditoría"
@@ -139,6 +151,8 @@ export const VIDEOS_LECCIONES: Record<string, string[]> = {
   'escalado/cuando-escalar-ejemplo-real-lumens': [
     // Felipe Vergara — "La MEJOR FORMA de ESCALAR en Meta Ads"
     'https://youtu.be/lclqlJbHQuE',
+    // Caso: "Cómo pasé esta Tienda de 0 a 100 Pedidos Diarios en SOLO 4 Días"
+    'https://youtu.be/lSNN0FmPROI',
   ],
 
   // ---- 10 · Devoluciones ----

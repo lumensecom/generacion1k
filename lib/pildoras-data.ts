@@ -17,12 +17,15 @@ export const FUENTE_PILDORAS = {
 export interface Pildora {
   num: string;
   titulo: string;
-  /** Una línea: qué se lleva quien la ve. */
-  resumen: string;
-  aprenderas: string[];
+  /** Una línea: qué se lleva quien la ve. Opcional en los videos de YouTube. */
+  resumen?: string;
+  aprenderas?: string[];
   /** Para qué momento del negocio sirve. */
   cuando: string;
   video: string;
+  /** Solo en los videos de YouTube. */
+  canal?: string;
+  duracion?: string;
 }
 
 export interface ModuloPildoras {
@@ -30,6 +33,8 @@ export interface ModuloPildoras {
   numero: string;
   titulo: string;
   nota: string;
+  /** De quién es el material, si no es el de la fuente principal. */
+  fuente?: string;
   pildoras: Pildora[];
 }
 
@@ -247,6 +252,135 @@ export const MODULOS_PILDORAS: ModuloPildoras[] = [
         ],
         cuando: 'Cuando quieras aprender a auditar tu propia marca.',
         video: 'https://www.loom.com/share/3edea4ac77834ee5be069d0a82bf25c9',
+      },
+    ],
+  },
+  {
+    id: 'jeivi',
+    numero: '04',
+    titulo: 'Producto ganador y escala · Jeivi_f',
+    nota: 'Las quince mejores clases de su canal: cómo busca producto, cómo hace páginas y anuncios con IA y cómo escala.',
+    fuente: 'Canal de YouTube Jeivi_f',
+    pildoras: [
+      {
+        num: 'j01',
+        titulo: '4 años en dropshipping: así elijo un PRODUCTO GANADOR (clase en vivo)',
+        cuando: 'Para ver cómo elige producto alguien con años en esto, en vivo.',
+        video: 'https://www.youtube.com/watch?v=GFYK4LmbkIw',
+        canal: 'Jeivi_f',
+        duracion: '53:31',
+      },
+      {
+        num: 'j02',
+        titulo: 'Como encontrar PRODUCTOS GANADORES para dropshipping en el 2027',
+        cuando: 'Al empezar tu búsqueda de producto.',
+        video: 'https://www.youtube.com/watch?v=kos_nRNXpRU',
+        canal: 'Jeivi_f',
+        duracion: '29:02',
+      },
+      {
+        num: 'j03',
+        titulo: 'Cómo encontrar PRODUCTOS GANADORES para dropshipping COD en 2026 | Paso a paso',
+        cuando: 'Si vendes contra entrega: el paso a paso para llegar a tu producto.',
+        video: 'https://www.youtube.com/watch?v=yTWqmR46vPE',
+        canal: 'Jeivi_f',
+        duracion: '21:32',
+      },
+      {
+        num: 'j04',
+        titulo: 'como espiar tienda para encontrar PRODUCTOS GANADORES en DROPSHIPPING en el 2027',
+        cuando: 'Cuando quieras ver qué productos están moviendo las tiendas de otros.',
+        video: 'https://www.youtube.com/watch?v=7GxDxP8PpuQ',
+        canal: 'Jeivi_f',
+        duracion: '18:49',
+      },
+      {
+        num: 'j05',
+        titulo: 'Cómo encontrar productos ganadores ANTES que tu competencia (método 2026)',
+        cuando: 'Para llegar a un producto antes de que se sature.',
+        video: 'https://www.youtube.com/watch?v=uYAcP56lXdA',
+        canal: 'Jeivi_f',
+        duracion: '14:43',
+      },
+      {
+        num: 'j06',
+        titulo: '3 formas de encontrar productos ganadores gratis en 2026 (sin invertir UN PESO)',
+        cuando: 'Mientras aún no quieras pagar herramientas de búsqueda.',
+        video: 'https://www.youtube.com/watch?v=PY7sFAKQAOQ',
+        canal: 'Jeivi_f',
+        duracion: '17:10',
+      },
+      {
+        num: 'j07',
+        titulo: 'Como hacer paginas con IA para dropshipping (2027)',
+        cuando: 'Al armar la página de tu producto con IA.',
+        video: 'https://www.youtube.com/watch?v=YF037lrSKsU',
+        canal: 'Jeivi_f',
+        duracion: '18:10',
+      },
+      {
+        num: 'j08',
+        titulo: 'Niveles de conciencia y embudo de ventas para dropshipping 2026 explicado fácil',
+        cuando: 'Para entender a qué nivel de conciencia le estás hablando.',
+        video: 'https://www.youtube.com/watch?v=oOYsGL6P7hc',
+        canal: 'Jeivi_f',
+        duracion: '17:47',
+      },
+      {
+        num: 'j09',
+        titulo: 'Cómo hacer anuncios para PRODUCTOS con IA 2026 (Claude + ChatGPT)',
+        cuando: 'Al producir los anuncios de tu producto con IA.',
+        video: 'https://www.youtube.com/watch?v=E81wJB3SiaM',
+        canal: 'Jeivi_f',
+        duracion: '20:07',
+      },
+      {
+        num: 'j10',
+        titulo: 'Cómo nunca quedarte sin creativos en 2026 | Mi método 2026',
+        cuando: 'Cuando se te acaben las ideas de creativos.',
+        video: 'https://www.youtube.com/watch?v=koulVsm2sM8',
+        canal: 'Jeivi_f',
+        duracion: '13:16',
+      },
+      {
+        num: 'j11',
+        titulo: 'Cómo ESCALAR un producto de dropshipping 2027',
+        cuando: 'Cuando tu producto ya vende y toca subir la inversión.',
+        video: 'https://www.youtube.com/watch?v=HF7JBaS859Q',
+        canal: 'Jeivi_f',
+        duracion: '23:58',
+      },
+      {
+        num: 'j12',
+        titulo: 'Perdí $30.000 en 3 meses por un error que casi todos los dropshippers cometen',
+        cuando: 'Antes de gastar tu primer presupuesto, para no repetir un error caro.',
+        video: 'https://www.youtube.com/watch?v=gIj-hOTIQcM',
+        canal: 'Jeivi_f',
+        duracion: '49:19',
+      },
+      {
+        num: 'j13',
+        titulo: 'Estos ERRORES te van a quebrar en el dropshipping (los viví todos)',
+        cuando: 'Un repaso corto de errores que acaban con una tienda.',
+        video: 'https://www.youtube.com/watch?v=rmxsMCH_EQE',
+        canal: 'Jeivi_f',
+        duracion: '7:17',
+      },
+      {
+        num: 'j14',
+        titulo: 'Lo que nadie habla del dropshipping en LATAM (Clase Grabada de Mastermind Prana)',
+        cuando: 'Para entender cómo se juega este negocio en LATAM.',
+        video: 'https://www.youtube.com/watch?v=y-OWDawyb2c',
+        canal: 'Jeivi_f',
+        duracion: '41:15',
+      },
+      {
+        num: 'j15',
+        titulo: 'Esto es lo que te separa de tener éxito en el DROPSHIPPING en el 2027',
+        cuando: 'Cuando sientas que algo te separa de los resultados.',
+        video: 'https://www.youtube.com/watch?v=n_h6nCl2WQA',
+        canal: 'Jeivi_f',
+        duracion: '12:12',
       },
     ],
   },
