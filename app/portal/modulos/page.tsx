@@ -42,6 +42,7 @@ export default async function ModulosPage() {
 
   return (
     <PortalShell session={session} theme="light">
+      <div className="mx-auto max-w-4xl">
       <div className="mb-8 max-w-3xl">
         <span className="eyebrow !text-brand-purple">El programa</span>
         <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.035em] text-light-text sm:text-[44px]">
@@ -103,7 +104,7 @@ export default async function ModulosPage() {
 
       <PestanasPrograma activa="modulos" />
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {modules.map((m, i) => {
           const { hechas, total } = contarLecciones(m.slug, stats.byModule.get(m.id)?.lessons_done);
           const abierto = isModuleUnlocked(modules, i, superados, esAdmin);
@@ -117,7 +118,7 @@ export default async function ModulosPage() {
               leccionesHechas={hechas}
               totalLecciones={total}
               unlocked={abierto}
-              delay={(i % 3) * 0.06}
+              delay={(i % 2) * 0.06}
               theme="light"
               acento={acentoDeModulo(m.slug)}
               conTest={exigeTest(m.slug)}
@@ -125,6 +126,7 @@ export default async function ModulosPage() {
             />
           );
         })}
+      </div>
       </div>
     </PortalShell>
   );

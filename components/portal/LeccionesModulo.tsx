@@ -1,11 +1,10 @@
 'use client';
 
 import { useState, useTransition, useMemo } from 'react';
-import { Check, ChevronRight, Circle, PenLine, ArrowRight, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronRight, ListChecks, PenLine, Play } from 'lucide-react';
 import { marcarLeccion } from '@/app/portal/modulos/actions';
 import { TheoryRendererV2 } from '@/components/portal/TheoryRendererV2';
 import { VideoPlayer } from '@/components/portal/VideoPlayer';
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { progresoDeLecciones, type Leccion } from '@/lib/lecciones';
 
@@ -33,6 +32,7 @@ export function LeccionesModulo({
   const [vistas, setVistas] = useState<string[]>(vistasIniciales);
   const [abierta, setAbierta] = useState(lecciones[0]?.id ?? '');
   const [pending, start] = useTransition();
+  const [listaAbierta, setListaAbierta] = useState(false);
 
   const pct = useMemo(() => progresoDeLecciones(lecciones, vistas), [lecciones, vistas]);
   const indice = lecciones.findIndex((l) => l.id === abierta);
@@ -48,6 +48,14 @@ export function LeccionesModulo({
     });
   }
 
+  const anterior = lecciones[indice - 1] ?? null;
+
+  function irA(id: string) {
+    setAbierta(id);
+    setListaAbierta(false);
+    document.getElementById('leccion-actual')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function completarYSeguir() {
     if (leccion && !vistas.includes(leccion.id)) alternar(leccion.id, true);
     if (siguiente) {
@@ -58,26 +66,52 @@ export function LeccionesModulo({
 
   if (lecciones.length === 0) return null;
 
+  const hechas = lecciones.filter((l) => vistas.includes(l.id)).length;
+  const marcada = leccion ? vistas.includes(leccion.id) : false;
+
   return (
-    <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
-      <aside className="lg:sticky lg:top-6 lg:self-start">
-        <div className="rounded-2xl border border-border bg-bg-card p-4">
-          <div className="mb-3 flex items-baseline justify-between">
-            <span className="font-mono text-[10.5px] uppercase tracking-wider text-text-muted">
-              Contenido
+    <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+      <aside className="lg:sticky lg:top-24 lg:self-start">
+        <div className="overflow-hidden rounded-2xl border border-border bg-bg-card shadow-card">
+          {/* Cabecera: en móvil es el botón que despliega la lista. */}
+          <button
+            type="button"
+            onClick={() => setListaAbierta((v) => !v)}
+            aria-expanded={listaAbierta}
+            className="flex w-full items-center gap-3 px-5 py-4 text-left lg:pointer-events-none"
+          >
+            <span
+              className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg"
+              style={{ backgroundColor: `${accentColor}22`, color: accentColor }}
+            >
+              <ListChecks className="h-[18px] w-[18px]" />
             </span>
-            <span className="font-mono text-[13px] font-bold" style={{ color: accentColor }}>
-              {pct}%
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-[14.5px] font-extrabold tracking-tight">
+                Contenido del módulo
+              </span>
+              <span className="block text-[12px] text-text-muted">
+                {hechas} de {lecciones.length} lecciones · {pct}%
+              </span>
             </span>
-          </div>
-          <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
-            <div
-              className="h-full rounded-full transition-[width] duration-500"
-              style={{ width: `${pct}%`, backgroundColor: accentColor }}
+            <ChevronDown
+              className={cn(
+                'h-5 w-5 flex-shrink-0 text-text-secondary transition-transform lg:hidden',
+                listaAbierta && 'rotate-180'
+              )}
             />
+          </button>
+
+          <div className="px-5 pb-1">
+            <div className="h-2 overflow-hidden rounded-full bg-white/[0.07]">
+              <div
+                className="h-full rounded-full transition-[width] duration-500"
+                style={{ width: `${pct}%`, backgroundColor: accentColor }}
+              />
+            </div>
           </div>
 
-          <ol className="space-y-0.5">
+          <ol className={cn('space-y-1 p-3', listaAbierta ? 'block' : 'hidden lg:block')}>
             {lecciones.map((l, i) => {
               const hecha = vistas.includes(l.id);
               const activa = l.id === leccion?.id;
@@ -85,36 +119,52 @@ export function LeccionesModulo({
                 <li key={l.id}>
                   <button
                     type="button"
-                    onClick={() => setAbierta(l.id)}
+                    onClick={() => irA(l.id)}
+                    aria-current={activa ? 'step' : undefined}
                     className={cn(
-                      'flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors',
-                      activa ? 'bg-white/[0.07]' : 'hover:bg-white/[0.04]'
+                      'flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors',
+                      activa
+                        ? 'border-white/15 bg-white/[0.07]'
+                        : 'border-transparent hover:bg-white/[0.04]'
                     )}
                   >
-                    <span className="w-5 shrink-0 text-center text-[15px] leading-none">
-                      {l.emoji ?? (
-                        <span className="font-mono text-[11px] text-text-muted">{i + 1}</span>
-                      )}
-                    </span>
                     <span
                       className={cn(
-                        'min-w-0 flex-1 truncate text-[13px]',
-                        activa ? 'font-semibold text-white' : 'text-text-secondary',
-                        hecha && !activa && 'text-text-muted'
+                        'mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border text-[11px] font-bold',
+                        hecha
+                          ? 'border-brand-success bg-brand-success text-black'
+                          : activa
+                            ? 'text-black'
+                            : 'border-white/20 text-text-muted'
                       )}
+                      style={activa && !hecha ? { backgroundColor: accentColor, borderColor: accentColor } : undefined}
                     >
-                      {l.titulo}
+                      {hecha ? <Check className="h-3.5 w-3.5" /> : i + 1}
                     </span>
-                    {l.videos.length > 0 && !hecha && (
-                      <Play className="h-3 w-3 shrink-0 text-text-muted/70" />
-                    )}
-                    {l.porEscribir ? (
-                      <PenLine className="h-3.5 w-3.5 shrink-0 text-text-muted/60" />
-                    ) : hecha ? (
-                      <Check className="h-3.5 w-3.5 shrink-0 text-brand-success" />
-                    ) : (
-                      <Circle className="h-3 w-3 shrink-0 text-text-muted/40" />
-                    )}
+                    <span className="min-w-0 flex-1">
+                      <span
+                        className={cn(
+                          'block text-[13px] leading-snug',
+                          activa ? 'font-bold text-white' : hecha ? 'text-text-muted' : 'text-text-secondary'
+                        )}
+                      >
+                        {l.emoji ? `${l.emoji} ` : ''}
+                        {l.titulo}
+                      </span>
+                      {(l.videos.length > 0 || l.porEscribir) && (
+                        <span className="mt-1 flex items-center gap-1 text-[11px] text-text-muted/80">
+                          {l.porEscribir ? (
+                            <>
+                              <PenLine className="h-3 w-3" /> Por escribir
+                            </>
+                          ) : (
+                            <>
+                              <Play className="h-3 w-3" /> Con video
+                            </>
+                          )}
+                        </span>
+                      )}
+                    </span>
                   </button>
                 </li>
               );
@@ -123,19 +173,20 @@ export function LeccionesModulo({
         </div>
       </aside>
 
-      <div id="leccion-actual" className="min-w-0 scroll-mt-6">
+      <div id="leccion-actual" className="min-w-0 scroll-mt-24">
         {leccion && (
           <>
-            <div className="mb-5 flex items-start gap-3">
-              {leccion.emoji && <span className="text-[26px] leading-none">{leccion.emoji}</span>}
-              <div className="min-w-0">
-                <span className="font-mono text-[10.5px] uppercase tracking-wider text-text-muted">
-                  Lección {indice + 1} de {lecciones.length}
-                </span>
-                <h2 className="mt-1 font-display text-2xl font-extrabold leading-tight tracking-tight">
-                  {leccion.titulo}
-                </h2>
-              </div>
+            <div className="mb-6 rounded-2xl border border-border bg-bg-card p-6 shadow-card">
+              <span
+                className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em]"
+                style={{ color: accentColor }}
+              >
+                Lección {indice + 1} de {lecciones.length}
+              </span>
+              <h2 className="mt-2 font-display text-[26px] font-extrabold leading-tight tracking-[-0.025em]">
+                {leccion.emoji ? `${leccion.emoji} ` : ''}
+                {leccion.titulo}
+              </h2>
             </div>
 
             {leccion.porEscribir ? (
@@ -166,38 +217,62 @@ export function LeccionesModulo({
               </>
             )}
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-border pt-6">
-              {!leccion.porEscribir && (
-                <Button
-                  type="button"
-                  variant={vistas.includes(leccion.id) ? 'subtle' : 'primary'}
-                  onClick={() => alternar(leccion.id, !vistas.includes(leccion.id))}
-                  disabled={pending}
-                >
-                  {vistas.includes(leccion.id) ? (
-                    <>
-                      <Check className="mr-1.5 h-4 w-4 text-brand-success" /> Lección completada
-                    </>
-                  ) : (
-                    'Marcar como vista'
-                  )}
-                </Button>
-              )}
-              {siguiente && (
+            {/* La barra de acciones: qué hacer ahora, sin tener que adivinar. */}
+            <div className="mt-8 rounded-2xl border border-border bg-bg-card p-4 shadow-card sm:p-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="button"
-                  onClick={completarYSeguir}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-bold text-text-secondary transition-colors hover:text-white"
+                  onClick={() => anterior && irA(anterior.id)}
+                  disabled={!anterior}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-border-strong bg-bg-raised px-4 py-3 text-[13.5px] font-bold text-text-secondary transition-colors hover:text-white disabled:pointer-events-none disabled:opacity-35"
                 >
-                  Siguiente: {siguiente.emoji ?? ''} {siguiente.titulo}
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowLeft className="h-4 w-4" /> Anterior
                 </button>
-              )}
-              {!siguiente && pct === 100 && (
-                <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-success">
-                  <Check className="h-4 w-4" /> Terminaste la teoría. Pasa a Práctica.
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </span>
+
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  {!leccion.porEscribir && marcada && (
+                    <button
+                      type="button"
+                      onClick={() => alternar(leccion.id, false)}
+                      disabled={pending}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-brand-success/40 bg-brand-success/10 px-4 py-3 text-[13.5px] font-bold text-brand-success transition-colors hover:bg-brand-success/20"
+                    >
+                      <Check className="h-4 w-4" /> Lección completada · Desmarcar
+                    </button>
+                  )}
+
+                  {siguiente ? (
+                    <button
+                      type="button"
+                      onClick={completarYSeguir}
+                      disabled={pending}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-yellow px-5 py-3 text-[14px] font-extrabold text-black transition-colors hover:bg-brand-yellowHover"
+                    >
+                      {marcada || leccion.porEscribir ? 'Siguiente lección' : 'Marcar como vista y seguir'}
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  ) : !marcada && !leccion.porEscribir ? (
+                    <button
+                      type="button"
+                      onClick={() => alternar(leccion.id, true)}
+                      disabled={pending}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-yellow px-5 py-3 text-[14px] font-extrabold text-black transition-colors hover:bg-brand-yellowHover"
+                    >
+                      <Check className="h-4 w-4" /> Marcar como vista
+                    </button>
+                  ) : (
+                    <span className="inline-flex items-center justify-center gap-1.5 px-2 py-3 text-[13.5px] font-semibold text-brand-success">
+                      <Check className="h-4 w-4" />
+                      {pct === 100 ? 'Terminaste la teoría. Sigue con la pestaña Práctica' : 'Última lección'}
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </span>
+                  )}
+                </div>
+              </div>
+              {siguiente && (
+                <p className="mt-3 text-[12px] text-text-muted">
+                  Sigue: {siguiente.emoji ?? ''} {siguiente.titulo}
+                </p>
               )}
             </div>
           </>
