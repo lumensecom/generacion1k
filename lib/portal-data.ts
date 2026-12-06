@@ -1,4 +1,5 @@
 import 'server-only';
+import { INTENTOS_PARA_AVANZAR } from '@/lib/intentos';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import type { Json } from '@/lib/database.types';
 import { masSemanas, claveLocal, fechasDelPatron, type Franja } from '@/lib/agenda';
@@ -206,6 +207,40 @@ export async function getAttemptsForModule(studentId: string, moduleId: string):
 
 export function getPassedModuleIds(attempts: TestAttemptRow[]): Set<string> {
   return new Set(attempts.filter((a) => a.passed).map((a) => a.module_id));
+}
+
+/**
+ * Módulos cuyo siguiente ya se puede abrir: los aprobados, y los que se
+ * intentaron INTENTOS_PARA_AVANZAR veces sin aprobar. Esto es lo que manda en
+ * el desbloqueo; getPassedModuleIds se queda para lo que se cuenta como
+ * aprobado de verdad (métricas, progreso).
+ */
+export function getModulosSuperados(attempts: TestAttemptRow[]): Set<string> {
+  const superados = getPassedModuleIds(attempts);
+  const intentos = new Map<string, number>();
+  for (const a of attempts) intentos.set(a.module_id, (intentos.get(a.module_id) ?? 0) + 1);
+  intentos.forEach((n, id) => {
+    if (n >= INTENTOS_PARA_AVANZAR) superados.add(id);
+  });
+  return superados;
+}
+
+/**
+ * El módulo con test que sigue cerrando el paso a `modules[index]`, o null si
+ * está abierto. Sirve para decirle al estudiante exactamente qué le falta, en
+ * vez de nombrar el módulo de al lado (que puede ser uno sin test).
+ */
+export function moduloQueBloquea(
+  modules: ModuleRow[],
+  index: number,
+  superados: Set<string>
+): ModuleRow | null {
+  for (let i = index - 1; i >= 0; i--) {
+    const anterior = modules[i];
+    if (!anterior || !exigeTest(anterior.slug)) continue;
+    return superados.has(anterior.id) ? null : anterior;
+  }
+  return null;
 }
 
 /**

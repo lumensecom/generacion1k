@@ -10,6 +10,7 @@ import { MODULOS_VIDEOS } from '@/lib/modulos-videos';
 import { videosDeLeccion } from '@/lib/videos-lecciones';
 import { ModuleHero } from '@/components/animated/ModuleHero';
 import { getModuleContent } from '@/lib/modules-content';
+import { INTENTOS_PARA_AVANZAR } from '@/lib/intentos';
 import {
   getModuleBySlug,
   getModuleResources,
@@ -17,7 +18,8 @@ import {
   getProgressForModule,
   getTestAttempts,
   getAttemptsForModule,
-  getPassedModuleIds,
+  getModulosSuperados,
+  moduloQueBloquea,
   isModuleUnlocked,
 } from '@/lib/portal-data';
 
@@ -43,7 +45,8 @@ export default async function ModuloDetailPage({ params }: { params: { slug: str
   const prevSlug = orderedIndex > 0 ? allModules[orderedIndex - 1].slug : null;
   const nextSlug = orderedIndex < allModules.length - 1 ? allModules[orderedIndex + 1].slug : null;
 
-  const passedModuleIds = getPassedModuleIds(allAttempts);
+  const passedModuleIds = getModulosSuperados(allAttempts);
+  const quienBloquea = moduloQueBloquea(allModules, orderedIndex, passedModuleIds);
   const unlocked = isModuleUnlocked(allModules, orderedIndex, passedModuleIds, session.role === 'admin');
   const content = getModuleContent(mod.slug);
   const latestAttempt = moduleAttempts[0] ?? null;
@@ -78,12 +81,12 @@ export default async function ModuloDetailPage({ params }: { params: { slug: str
           <p className="max-w-sm text-sm text-text-secondary">
             {mod.is_locked
               ? 'Este módulo todavía está bloqueado. Se desbloqueará cuando Juan lo publique.'
-              : `Este módulo se desbloquea cuando apruebas el test de "${allModules[orderedIndex - 1]?.title}" (mínimo 4 de 5).`}
+              : `Este módulo se abre cuando apruebas el test de "${quienBloquea?.title ?? allModules[orderedIndex - 1]?.title}" (mínimo 4 de 5) o lo intentas ${INTENTOS_PARA_AVANZAR} veces.`}
           </p>
-          {!mod.is_locked && prevSlug && (
-            <Link href={`/portal/modulos/${prevSlug}`}>
+          {!mod.is_locked && (quienBloquea?.slug ?? prevSlug) && (
+            <Link href={`/portal/modulos/${quienBloquea?.slug ?? prevSlug}`}>
               <span className="text-xs font-bold text-brand-purpleLight hover:text-white">
-                Ir al módulo anterior →
+                Ir a ese módulo →
               </span>
             </Link>
           )}

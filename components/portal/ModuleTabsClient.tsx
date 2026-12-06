@@ -274,6 +274,7 @@ export function ModuleTabsClient({
               accentColor={accentColor}
               nextSlug={nextSlug}
               onReviewTheory={() => setTab('teoria')}
+              intentosPrevios={latestAttempt?.attempt_number ?? 0}
             />
           )}
         </TabPanel>

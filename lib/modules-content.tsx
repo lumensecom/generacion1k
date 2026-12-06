@@ -187,7 +187,7 @@ export const MODULES_CONTENT: Record<string, ModuleContent> = {
     test: [
       { type: 'single', question: '¿Cuál es el margen ideal mínimo para un producto ganador?', options: ['20% del precio de venta', '30% del precio de venta', '55% del precio de venta o más', '80% del precio de venta'], correctIndex: 2 },
       { type: 'single', question: '¿Cuál score total del sistema LUMENS indica LANZAR YA?', options: ['20+', '30+', '40+', '45+'], correctIndex: 2 },
-      { type: 'single', question: '¿Cuál de estas NO es una herramienta oficial para research de productos?', options: ['Meta Ads Library', 'TikTok Creative Center', 'AliExpress', 'Google Trends Colombia'], correctIndex: 3 },
+      { type: 'single', question: '¿Cuál de estas NO aparece en el módulo como lugar para buscar productos?', options: ['Meta Ads Library', 'TikTok Creative Center', 'AliExpress', 'Google Trends Colombia'], correctIndex: 3 },
       { type: 'multiple', question: '¿Cuáles son los 3 tipos de productos que mejor convierten en Colombia?', options: ['Problema-Solución', 'Regalo emocional', 'Viral de TikTok', 'Ropa fashion', 'Productos de lujo'], correctIndices: [0, 1, 2] },
       { type: 'text', question: 'Cuéntame qué producto elegiste para testear y por qué. Incluye tu score de los 5 criterios.' },
     ],

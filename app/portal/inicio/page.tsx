@@ -4,6 +4,7 @@ import { requireSession } from '@/app/portal/actions';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { RitmoSemanal } from '@/components/portal/RitmoSemanal';
 import { ModuleCard } from '@/components/portal/ModuleCard';
+import { acentoDeModulo } from '@/lib/modulos-meta';
 import { RecorridoMentoria } from '@/components/portal/RecorridoMentoria';
 import { MetricasEstudiante } from '@/components/portal/MetricasEstudiante';
 import { CredencialesMentoria } from '@/components/portal/CredencialesMentoria';
@@ -13,6 +14,8 @@ import {
   computeProgressStats,
   getTestAttempts,
   getPassedModuleIds,
+  getModulosSuperados,
+  exigeTest,
   isModuleUnlocked,
   getStudentById,
   getCheckins,
@@ -46,7 +49,8 @@ export default async function InicioPage() {
   ]);
 
   const passedModuleIds = getPassedModuleIds(attempts);
-  const stats = computeProgressStats(modules, progress, passedModuleIds);
+  const superados = getModulosSuperados(attempts);
+  const stats = computeProgressStats(modules, progress, superados);
   const nombre = session.name.split(' ')[0];
 
   const recorrido = estudiante ? calcularRecorrido(estudiante) : null;
@@ -216,8 +220,10 @@ export default async function InicioPage() {
               index={m.order_index}
               videoWatched={Boolean(stats.byModule.get(m.id)?.video_watched)}
               completed={Boolean(stats.byModule.get(m.id)?.module_completed)}
-              unlocked={isModuleUnlocked(modules, i, passedModuleIds, session.role === 'admin')}
+              unlocked={isModuleUnlocked(modules, i, superados, session.role === 'admin')}
               delay={i * 0.08}
+              acento={acentoDeModulo(m.slug)}
+              conTest={exigeTest(m.slug)}
             />
           ))}
         </div>

@@ -8,6 +8,7 @@ import { TestQuestion } from '@/components/animated/TestQuestion';
 import { ResultsScreen } from '@/components/animated/ResultsScreen';
 import { Button } from '@/components/ui/button';
 import { submitTest } from '@/app/portal/modulos/actions';
+import { INTENTOS_PARA_AVANZAR } from '@/lib/intentos';
 import type { TestQuestionDef, TestAnswerValue } from '@/lib/modules-content';
 
 function isAnswered(value: TestAnswerValue): boolean {
@@ -34,12 +35,15 @@ export function TestFlow({
   accentColor,
   nextSlug,
   onReviewTheory,
+  intentosPrevios = 0,
 }: {
   slug: string;
   questions: TestQuestionDef[];
   accentColor: string;
   nextSlug: string | null;
   onReviewTheory: () => void;
+  /** Intentos que ya tenía guardados antes de abrir este test. */
+  intentosPrevios?: number;
 }) {
   const router = useRouter();
   const [index, setIndex] = useState(0);
@@ -49,6 +53,13 @@ export function TestFlow({
   const [noGuardado, setNoGuardado] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const [startedAt] = useState(() => Date.now());
+  // Los intentos de esta sesión se suman a los que ya había: el siguiente
+  // módulo se abre al llegar a INTENTOS_PARA_AVANZAR, aprobado o no.
+  // La cuenta de partida se fija al abrir: al guardar un intento la página se
+  // refresca y el prop ya lo trae sumado, y se contaría dos veces.
+  const [base] = useState(intentosPrevios);
+  const [hechosAhora, setHechosAhora] = useState(0);
+  const intentoActual = base + hechosAhora;
 
   const current = questions[index];
   const isLast = index === questions.length - 1;
@@ -66,6 +77,7 @@ export function TestFlow({
     const score = questions.reduce((acc, q, i) => acc + (isCorrect(q, answers[i]) ? 1 : 0), 0);
     const passed = score >= 4;
     setResult({ score, passed });
+    setHechosAhora((n) => n + 1);
     setPhase('results');
 
     startTransition(async () => {
@@ -118,6 +130,14 @@ export function TestFlow({
         onContinue={() => router.push(nextSlug ? `/portal/modulos/${nextSlug}` : '/portal/modulos')}
         onRetry={retry}
         onReviewTheory={onReviewTheory}
+        puedeAvanzar={!result.passed && intentoActual >= INTENTOS_PARA_AVANZAR}
+        nota={
+          result.passed
+            ? undefined
+            : intentoActual >= INTENTOS_PARA_AVANZAR
+              ? 'Ya hiciste varios intentos: el siguiente módulo quedó abierto. Puedes seguir y volver a este test cuando quieras.'
+              : `Intento ${intentoActual} de ${INTENTOS_PARA_AVANZAR}. Si no apruebas, al llegar al ${INTENTOS_PARA_AVANZAR}.º se abre el siguiente módulo igual.`
+        }
       />
       </>
     );

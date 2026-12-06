@@ -16,6 +16,8 @@ export function ResultsScreen({
   onRetry,
   onReviewTheory,
   accentColor,
+  nota,
+  puedeAvanzar = false,
 }: {
   score: number;
   total: number;
@@ -25,6 +27,10 @@ export function ResultsScreen({
   onRetry: () => void;
   onReviewTheory: () => void;
   accentColor?: string;
+  /** Aviso bajo el resultado cuando no aprobó (cuántos intentos le faltan, etc.). */
+  nota?: string;
+  /** Cuando no aprobó pero ya cumplió los intentos que abren el siguiente módulo. */
+  puedeAvanzar?: boolean;
 }) {
   const color = accentColor ?? '#7C3AED';
   const celebrated = useRef(false);
@@ -66,15 +72,26 @@ export function ResultsScreen({
         <>
           <h3 className="font-display text-2xl font-extrabold text-white">Ya casi.</h3>
           <p className="mt-2 max-w-sm text-sm text-text-secondary">
-            Revisa el contenido y vuelve a intentarlo. Necesitas al menos 4 de {total} para avanzar.
+            Revisa el contenido y vuelve a intentarlo. Necesitas al menos 4 de {total} para aprobar.
           </p>
+          {nota && (
+            <p className="mt-3 max-w-sm rounded-lg border border-brand-yellow/30 bg-brand-yellow/10 px-4 py-2.5 text-[13px] leading-snug text-brand-yellow">
+              {nota}
+            </p>
+          )}
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button type="button" variant="ghost" onClick={onReviewTheory}>
               Revisar contenido
             </Button>
-            <Button type="button" onClick={onRetry}>
+            <Button type="button" variant={puedeAvanzar ? 'ghost' : 'primary'} onClick={onRetry}>
               <RotateCcw className="h-4 w-4" /> Reintentar test
             </Button>
+            {puedeAvanzar && (
+              <Button type="button" onClick={onContinue}>
+                {hasNextModule ? 'Seguir al siguiente módulo' : 'Volver a módulos'}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            )}
           </div>
         </>
       )}
