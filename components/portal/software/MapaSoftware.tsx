@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatearCOP } from '@/lib/software-tipos';
+import { herramientaAbierta } from '@/lib/software-acceso';
 
 /**
  * El mapa del Software 1K: el negocio del estudiante dibujado como un sistema,
@@ -138,8 +139,11 @@ export interface ResumenHub {
 export function MapaSoftware({
   resumen,
   soloVista = false,
+  rol = 'student',
 }: {
   resumen: ResumenHub;
+  /** El admin ve todo abierto; el estudiante, solo lo que esté en HERRAMIENTAS_ABIERTAS. */
+  rol?: 'student' | 'admin';
   /**
    * Adelanto: las tarjetas se pintan igual pero sin enlace. No basta con
    * apagar el puntero — un enlace sin puntero sigue cogiendo foco con el
@@ -155,7 +159,7 @@ export function MapaSoftware({
         style={{ aspectRatio: `${ANCHO} / ${ALTO}` }}
       >
         <div className="absolute inset-0 [transform:rotateX(7deg)] [transform-style:preserve-3d]">
-          <Conectores />
+          <Conectores rol={rol} />
 
           {NODOS.map((n, i) => (
             <div
@@ -171,7 +175,7 @@ export function MapaSoftware({
                 className="motion-safe:animate-nodoFlota"
                 style={{ animationDelay: `${i * 0.8}s` }}
               >
-                <TarjetaNodo nodo={n} elevada soloVista={soloVista} />
+                <TarjetaNodo nodo={n} elevada soloVista={soloVista} cerrada={!herramientaAbierta(rol, n.id)} />
               </div>
             </div>
           ))}
@@ -184,7 +188,7 @@ export function MapaSoftware({
               transform: 'translate(-50%, -50%)',
             }}
           >
-            <Centro resumen={resumen} />
+            <Centro resumen={resumen} velado={!herramientaAbierta(rol, 'contabilidad')} />
           </div>
         </div>
       </div>
@@ -192,11 +196,11 @@ export function MapaSoftware({
       {/* Lo mismo, apilado, para pantallas angostas. */}
       <div className="lg:hidden">
         <div className="mb-6">
-          <Centro resumen={resumen} compacto />
+          <Centro resumen={resumen} compacto velado={!herramientaAbierta(rol, 'contabilidad')} />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {NODOS.map((n) => (
-            <TarjetaNodo key={n.id} nodo={n} soloVista={soloVista} />
+            <TarjetaNodo key={n.id} nodo={n} soloVista={soloVista} cerrada={!herramientaAbierta(rol, n.id)} />
           ))}
         </div>
       </div>
@@ -210,7 +214,7 @@ export function MapaSoftware({
  * viaja el recorrido. El movimiento sugiere que el dato fluye del centro a la
  * herramienta, que es exactamente lo que pasa.
  */
-function Conectores() {
+function Conectores({ rol }: { rol: 'student' | 'admin' }) {
   return (
     <svg
       viewBox={`0 0 ${ANCHO} ${ALTO}`}
@@ -234,13 +238,15 @@ function Conectores() {
         ))}
       </defs>
 
-      {NODOS.map((n) => (
-        <g key={n.id} opacity={n.proximamente ? 0.4 : 1}>
+      {NODOS.map((n) => {
+        const apagado = n.proximamente || !herramientaAbierta(rol, n.id);
+        return (
+        <g key={n.id} opacity={apagado ? 0.35 : 1}>
           <path id={`sw-path-${n.id}`} d={n.path} stroke={`url(#sw-grad-${n.id})`} strokeWidth={9}
             strokeLinecap="round" opacity={0.16} filter="url(#sw-glow)" />
           <path d={n.path} stroke={`url(#sw-grad-${n.id})`} strokeWidth={1.8} strokeLinecap="round"
             strokeDasharray="7 13" className="motion-safe:animate-dashFlow" />
-          {!n.proximamente && (
+          {!apagado && (
             <circle r={4} fill={n.color} filter="url(#sw-glow)">
               <animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1"
                 calcMode="spline" keySplines="0.45 0 0.55 1">
@@ -250,13 +256,23 @@ function Conectores() {
             </circle>
           )}
         </g>
-      ))}
+        );
+      })}
     </svg>
   );
 }
 
 /** El centro: el estado del negocio en cuatro cifras. */
-function Centro({ resumen, compacto = false }: { resumen: ResumenHub; compacto?: boolean }) {
+function Centro({
+  resumen,
+  compacto = false,
+  velado = false,
+}: {
+  resumen: ResumenHub;
+  compacto?: boolean;
+  /** Las cifras salen de la contabilidad: si está cerrada, se ven borrosas. */
+  velado?: boolean;
+}) {
   const positiva = resumen.utilidad >= 0;
 
   return (
@@ -277,8 +293,10 @@ function Centro({ resumen, compacto = false }: { resumen: ResumenHub; compacto?:
       <div
         className={cn(
           'relative flex flex-col items-center justify-center overflow-hidden border border-white/10 bg-gradient-to-br from-[#1A1030] via-[#120C22] to-[#0A0A0A] text-center shadow-[0_24px_70px_-20px_rgba(124,58,237,0.55)]',
-          compacto ? 'rounded-2xl px-6 py-7' : 'h-full w-full rounded-full px-7'
+          compacto ? 'rounded-2xl px-6 py-7' : 'h-full w-full rounded-full px-7',
+          velado && '[&>*]:blur-[6px] [&>*]:select-none'
         )}
+        aria-hidden={velado || undefined}
       >
         <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-brand-purpleLight">
           Últimos 30 días
@@ -333,12 +351,15 @@ function TarjetaNodo({
   nodo,
   elevada = false,
   soloVista = false,
+  cerrada = false,
 }: {
   nodo: Nodo;
   elevada?: boolean;
   soloVista?: boolean;
+  /** Cerrada "hasta nuevo aviso": se ve borrosa, con un candado, y no se abre. */
+  cerrada?: boolean;
 }) {
-  const inerte = soloVista || nodo.proximamente;
+  const inerte = soloVista || nodo.proximamente || cerrada;
   // En el adelanto cada tarjeta conserva su ícono y su color: la gracia es
   // que vean qué hay, no un muro de candados.
   const Icono = nodo.proximamente && !soloVista ? Lock : nodo.icono;
@@ -379,6 +400,30 @@ function TarjetaNodo({
       </div>
     </>
   );
+
+  if (cerrada && !soloVista) {
+    return (
+      <div
+        className={cn(
+          'relative block select-none overflow-hidden rounded-2xl border border-white/10 bg-bg-card/80 backdrop-blur-xl',
+          elevada && 'shadow-[0_18px_44px_-18px_rgba(0,0,0,0.9)]'
+        )}
+      >
+        {/* El contenido existe, pero no se lee: de eso se trata la intriga. */}
+        <div aria-hidden className="pointer-events-none p-4 blur-[7px] saturate-[1.2]">
+          {contenido}
+        </div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-bg-primary/35">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white">
+            <Lock className="h-4 w-4" />
+          </span>
+          <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-white">
+            Muy pronto
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   const clases = cn(
     'group relative block overflow-hidden rounded-2xl border border-white/10 bg-bg-card/80 p-4 backdrop-blur-xl transition-all duration-300',

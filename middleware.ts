@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifySessionToken, SESSION_COOKIE } from '@/lib/session-core';
-import { puedeUsarSoftware } from '@/lib/software-acceso';
+import { herramientaAbierta, herramientaDeRuta, puedeUsarSoftware } from '@/lib/software-acceso';
 
 // Protege todo /portal/**. La pantalla de acceso (/portal) siempre es
 // pública. El resto exige sesión válida y /portal/admin exige role=admin.
@@ -34,11 +34,11 @@ export async function middleware(req: NextRequest) {
 
   // La portada del software queda abierta a propósito: ahí es donde se ve el
   // adelanto. Lo que se cierra es todo lo que cuelga de ella.
-  if (
-    pathname.startsWith('/portal/software/') &&
-    !puedeUsarSoftware(session.role)
-  ) {
-    return NextResponse.redirect(new URL('/portal/software', req.url));
+  if (pathname.startsWith('/portal/software/')) {
+    const id = herramientaDeRuta(pathname);
+    if (!puedeUsarSoftware(session.role) || (id && !herramientaAbierta(session.role, id))) {
+      return NextResponse.redirect(new URL('/portal/software', req.url));
+    }
   }
 
   if (session.role !== 'admin') {

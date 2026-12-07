@@ -7,7 +7,7 @@ import {
 } from '@/lib/asistente-modelo';
 import { SISTEMA_ESTUDIO, TAREAS } from '@/lib/software-landings';
 import { SISTEMA_CODIGO } from '@/lib/software-codigo';
-import { APERTURA_TEXTO, puedeUsarSoftware } from '@/lib/software-acceso';
+import { APERTURA_TEXTO, herramientaAbierta, puedeUsarSoftware } from '@/lib/software-acceso';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
 
   // El middleware sólo mira /portal/**, así que la puerta del 5 de octubre hay
   // que ponerla también aquí: si no, basta con llamar al endpoint directo.
-  if (!puedeUsarSoftware(session.role)) {
+  if (!puedeUsarSoftware(session.role) || !herramientaAbierta(session.role, 'landings')) {
     return error(`El estudio se abre el ${APERTURA_TEXTO}.`, 403);
   }
 

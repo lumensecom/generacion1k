@@ -104,7 +104,7 @@ export default async function ModulosPage() {
 
       <PestanasPrograma activa="modulos" />
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="space-y-2.5">
         {modules.map((m, i) => {
           const { hechas, total } = contarLecciones(m.slug, stats.byModule.get(m.id)?.lessons_done);
           const abierto = isModuleUnlocked(modules, i, superados, esAdmin);
@@ -118,7 +118,7 @@ export default async function ModulosPage() {
               leccionesHechas={hechas}
               totalLecciones={total}
               unlocked={abierto}
-              delay={(i % 2) * 0.06}
+              delay={Math.min(i, 6) * 0.03}
               theme="light"
               acento={acentoDeModulo(m.slug)}
               conTest={exigeTest(m.slug)}

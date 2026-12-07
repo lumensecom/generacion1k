@@ -3,7 +3,12 @@ import { requireSession } from '@/app/portal/actions';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { MapaSoftware } from '@/components/portal/software/MapaSoftware';
 import { calcularResumen, getGastos, getIngresos } from '@/lib/software-data';
-import { APERTURA_TEXTO, diasParaApertura, puedeUsarSoftware } from '@/lib/software-acceso';
+import {
+  APERTURA_TEXTO,
+  diasParaApertura,
+  herramientaAbierta,
+  puedeUsarSoftware,
+} from '@/lib/software-acceso';
 
 export const metadata = { title: 'Software 1K | Portal Generación 1K' };
 
@@ -13,7 +18,9 @@ export default async function SoftwarePage() {
 
   // Antes de la apertura no se consulta nada: el mapa va difuminado y las
   // cifras no se leen, así que traerlas sería trabajo para nadie.
-  const resumen = abierto
+  // Con la contabilidad cerrada tampoco hay cifras que traer para el centro.
+  const conCifras = abierto && herramientaAbierta(session.role, 'contabilidad');
+  const resumen = conCifras
     ? calcularResumen(
         ...(await Promise.all([getIngresos(session.sid, 30), getGastos(session.sid, 30)]))
       )
@@ -21,11 +28,14 @@ export default async function SoftwarePage() {
 
   if (!abierto) return <Adelanto session={session} resumen={resumen} />;
 
-  const vacio = resumen.ingresos === 0 && resumen.gastos === 0;
+  const vacio = conCifras && resumen.ingresos === 0 && resumen.gastos === 0;
+  const esAdmin = session.role === 'admin';
 
   return (
     <PortalShell session={session}>
       <Encabezado />
+
+      {!esAdmin && <AvisoApertura />}
 
       {vacio && (
         <div className="mx-auto mb-8 max-w-xl rounded-2xl border border-brand-yellow/25 bg-brand-yellow/[0.06] px-5 py-4 text-center">
@@ -37,8 +47,23 @@ export default async function SoftwarePage() {
         </div>
       )}
 
-      <MapaSoftware resumen={resumen} />
+      <MapaSoftware resumen={resumen} rol={session.role} />
     </PortalShell>
+  );
+}
+
+/** Qué está abierto hoy y qué no, dicho sin rodeos. */
+function AvisoApertura() {
+  return (
+    <div className="mx-auto mb-10 flex max-w-2xl flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-xl border border-brand-yellow/25 bg-brand-yellow/[0.06] px-5 py-3.5 text-center">
+      <span className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-brand-yellow">
+        <Lock className="h-3.5 w-3.5" /> Abierto por ahora
+      </span>
+      <span className="text-[13.5px] text-text-secondary">
+        <strong className="text-white">Productos y costeo</strong> y{' '}
+        <strong className="text-white">Análisis Dropi</strong>. El resto se abre pronto.
+      </span>
+    </div>
   );
 }
 

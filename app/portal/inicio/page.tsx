@@ -212,7 +212,7 @@ export default async function InicioPage() {
             Ver todos →
           </Link>
         </div>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+        <div className="space-y-2.5">
           {modules.slice(0, 3).map((m, i) => (
             <ModuleCard
               key={m.id}
