@@ -12,8 +12,10 @@ export interface VideoClase {
   /** URL de YouTube. Sin parámetros de tiempo ni de seguimiento. */
   url: string;
   titulo: string;
-  canal: string;
-  duracion: string;
+  /** "Lección 3", por ejemplo, cuando el módulo es un curso con su propio orden. */
+  etiqueta?: string;
+  canal?: string;
+  duracion?: string;
   /** Para qué sirve verlo, en una línea. */
   porQue: string;
 }
@@ -181,7 +183,73 @@ export const MODULO_AVATARES: ModuloVideos = {
   ],
 };
 
+
+export const MODULO_TIKTOK: ModuloVideos = {
+  slug: 'contingencias-tiktok-ads',
+  etiqueta: 'Curso · 7 lecciones',
+  titular: 'Contingencias de TikTok Ads: ten una cuenta de respaldo lista',
+  bajada:
+    'Si te restringen la cuenta de anuncios, no pierdes semanas. Aquí se arma, lección por lección, la cuenta de respaldo: del correo al saldo recargado.',
+  color: '#F43F5E',
+  ruta: [
+    { titulo: 'Preparar', texto: 'Presentación, correo y cuenta de contenido orgánico.' },
+    { titulo: 'Registrar', texto: 'Empresa y registro en TikTok Ads.' },
+    { titulo: 'Conectar y recargar', texto: 'Shopify y saldo, para poder pautar.' },
+  ],
+  secciones: [
+    {
+      titulo: 'Las 7 lecciones, en orden',
+      nota: 'Síguelas en este orden: cada una parte de lo que dejó lista la anterior.',
+      videos: [
+        {
+          url: 'https://www.youtube.com/watch?v=9IG5JBKT4Uo',
+          titulo: 'Presentación al módulo',
+          etiqueta: 'Lección 1',
+          porQue: 'Qué vas a hacer en este módulo y por qué hace falta tener cuentas de respaldo.',
+        },
+        {
+          url: 'https://www.youtube.com/watch?v=oDUYmhw8_Ng',
+          titulo: 'Creación de la cuenta de Gmail',
+          etiqueta: 'Lección 2',
+          porQue: 'El correo con el que se abre la cuenta de respaldo.',
+        },
+        {
+          url: 'https://www.youtube.com/watch?v=IYbUQkOLkyM',
+          titulo: 'Cuenta de contenido orgánico',
+          etiqueta: 'Lección 3',
+          porQue: 'La cuenta orgánica que acompaña a la de anuncios.',
+        },
+        {
+          url: 'https://www.youtube.com/watch?v=9szc9ANpEjY',
+          titulo: 'Búsqueda de empresa',
+          etiqueta: 'Lección 4',
+          porQue: 'Cómo conseguir la empresa con la que se registra la cuenta.',
+        },
+        {
+          url: 'https://www.youtube.com/watch?v=vl5t76mOu_Q',
+          titulo: 'Registro en TikTok Ads',
+          etiqueta: 'Lección 5',
+          porQue: 'El registro de la cuenta de anuncios, paso a paso.',
+        },
+        {
+          url: 'https://www.youtube.com/watch?v=mWiCiYdo0jA',
+          titulo: 'Shopify TikTok Ads',
+          etiqueta: 'Lección 6',
+          porQue: 'Cómo se conecta la cuenta de TikTok Ads con tu tienda de Shopify.',
+        },
+        {
+          url: 'https://www.youtube.com/watch?v=Qvjf_kqUTEY',
+          titulo: 'Recarga de saldo',
+          etiqueta: 'Lección 7',
+          porQue: 'Cómo recargar saldo para empezar a pautar.',
+        },
+      ],
+    },
+  ],
+};
+
 export const MODULOS_VIDEOS: Record<string, ModuloVideos> = {
   [MODULO_DROPKILLER.slug]: MODULO_DROPKILLER,
   [MODULO_AVATARES.slug]: MODULO_AVATARES,
+  [MODULO_TIKTOK.slug]: MODULO_TIKTOK,
 };

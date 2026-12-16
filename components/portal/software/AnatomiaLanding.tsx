@@ -473,7 +473,7 @@ function PanelPrompt({ texto, titulo }: { texto: string; titulo: string }) {
         <button
           type="button"
           onClick={alCopiar}
-          className="flex items-center gap-2 rounded-lg bg-brand-yellow px-4 py-2.5 text-[13px] font-extrabold text-black transition-colors hover:bg-brand-yellowHover"
+          className="btn-primary !px-4 !py-2.5 !text-[13px]"
         >
           {copiado ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           {copiado ? 'Copiado' : 'Copiar prompt'}

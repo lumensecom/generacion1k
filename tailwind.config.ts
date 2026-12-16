@@ -10,14 +10,14 @@ const config: Config = {
     extend: {
       colors: {
         bg: {
-          primary: '#08080B',
-          secondary: '#0D0D12',
-          card: '#111117',
-          raised: '#17171F',
+          primary: '#090912',
+          secondary: '#0E0E1A',
+          card: '#12121F',
+          raised: '#1A1A2B',
         },
         border: {
-          DEFAULT: '#22222B',
-          strong: '#2F2F3B',
+          DEFAULT: '#242439',
+          strong: '#34344F',
         },
         brand: {
           purple: '#7C3AED',
@@ -59,7 +59,7 @@ const config: Config = {
         xl2: '1.25rem',
       },
       boxShadow: {
-        card: 'inset 0 1px 0 rgba(255,255,255,0.035), 0 1px 2px rgba(0,0,0,0.5)',
+        card: 'inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.5), 0 12px 28px -18px rgba(0,0,0,0.6)',
         raised: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 24px -8px rgba(0,0,0,0.6)',
       },
       keyframes: {

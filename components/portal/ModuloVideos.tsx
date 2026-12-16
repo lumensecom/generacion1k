@@ -138,7 +138,7 @@ export function ModuloVideos({ config }: { config: Config }) {
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-text-muted">
-                          {v.canal} · {v.duracion}
+                          {[v.etiqueta, v.canal, v.duracion].filter(Boolean).join(' · ')}
                         </p>
                         <h4 className="mt-1 font-display text-[17px] font-extrabold leading-snug tracking-tight sm:text-[19px]">
                           {v.titulo}

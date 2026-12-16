@@ -8,6 +8,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
+          'bg-gradient-to-b from-[#8B5CF6] to-[#6D28D9] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_0_0_1px_rgba(109,40,217,0.9),0_8px_20px_-8px_rgba(124,58,237,0.65)] hover:brightness-110',
+        gold:
           'bg-brand-yellow text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_1px_2px_rgba(0,0,0,0.4)] hover:bg-brand-yellowHover',
         ghost:
           'border border-border-strong text-white hover:border-brand-purpleLight/60 hover:bg-white/[0.03]',

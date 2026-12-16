@@ -1,9 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { TypewriterText } from '@/components/animated/TypewriterText';
+import { portadaDeModulo, romano } from '@/lib/modulos-meta';
 
+/**
+ * La cabecera de un módulo: su ícono sobre el color propio, el número, el
+ * título y cuánto lleva. Compacta, para que el contenido empiece arriba.
+ */
 export function ModuleHero({
+  slug,
   title,
   introLine1,
   introLine2,
@@ -12,6 +17,7 @@ export function ModuleHero({
   progressPercent,
   accentColor,
 }: {
+  slug: string;
   title: string;
   introLine1: string;
   introLine2?: string;
@@ -20,54 +26,48 @@ export function ModuleHero({
   progressPercent: number;
   accentColor: string;
 }) {
+  const { icono: Icono, corto } = portadaDeModulo(slug);
+
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border bg-bg-card px-6 py-10 shadow-card sm:px-10 sm:py-12">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="absolute -left-24 -top-24 h-72 w-72 rounded-full blur-[90px]"
-          style={{ backgroundColor: `${accentColor}26` }}
-        />
-      </div>
-
-      <div className="relative z-10">
-        <motion.span
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white"
-          style={{ borderColor: `${accentColor}55`, backgroundColor: `${accentColor}1A` }}
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-bg-card shadow-card">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: `radial-gradient(70% 140% at 0% 0%, ${accentColor}33, transparent 62%)` }}
+      />
+      <div className="relative flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
+        <span
+          className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-2xl border border-white/20 text-white shadow-[0_14px_34px_-10px_rgba(0,0,0,0.8)]"
+          style={{ background: `linear-gradient(145deg, ${accentColor} 0%, ${accentColor}88 55%, #0B0B14 130%)` }}
         >
-          Módulo {moduleIndex} de {totalModules}
-        </motion.span>
+          <Icono className="h-9 w-9" strokeWidth={1.6} />
+        </span>
 
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{title}</h1>
-
-        <div className="mt-4 min-h-[28px] text-lg text-text-secondary sm:text-xl">
-          <TypewriterText text={introLine1} speed={22} />
+        <div className="min-w-0 flex-1">
+          <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.18em]" style={{ color: accentColor }}>
+            Módulo {romano(moduleIndex)} de {totalModules} · {corto}
+          </p>
+          <h1 className="mt-1.5 font-display text-[26px] font-extrabold leading-tight tracking-[-0.03em] text-white sm:text-[32px]">
+            {title}
+          </h1>
+          <p className="mt-1.5 max-w-2xl text-[14.5px] leading-relaxed text-text-secondary">
+            {introLine1}
+            {introLine2 ? ` ${introLine2}` : ''}
+          </p>
         </div>
-        {introLine2 && (
-          <motion.p
-            className="mt-1 text-lg text-text-secondary sm:text-xl"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: introLine1.length * 0.022 + 0.5, duration: 0.6 }}
-          >
-            {introLine2}
-          </motion.p>
-        )}
 
-        <div className="mt-8 max-w-sm">
-          <div className="mb-2 flex items-center justify-between text-xs text-text-muted">
-            <span>Progreso del módulo</span>
-            <span className="font-mono">{progressPercent}%</span>
+        <div className="w-full flex-shrink-0 sm:w-48">
+          <div className="mb-1.5 flex items-baseline justify-between">
+            <span className="text-[11.5px] text-text-muted">Tu avance</span>
+            <span className="font-mono text-[12.5px] font-bold text-white">{progressPercent}%</span>
           </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/8">
+          <div className="h-2 overflow-hidden rounded-full bg-white/10">
             <motion.div
               className="h-full rounded-full"
               style={{ backgroundColor: accentColor }}
               initial={{ width: 0 }}
               animate={{ width: `${Math.max(0, Math.min(100, progressPercent))}%` }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             />
           </div>
         </div>

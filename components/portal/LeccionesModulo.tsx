@@ -122,37 +122,24 @@ export function LeccionesModulo({
                     onClick={() => irA(l.id)}
                     aria-current={activa ? 'step' : undefined}
                     className={cn(
-                      'flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors',
-                      activa
-                        ? 'border-white/15 bg-white/[0.07]'
-                        : 'border-transparent hover:bg-white/[0.04]'
+                      'flex w-full items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors',
+                      activa ? 'text-white' : 'border-transparent text-text-secondary hover:bg-white/[0.05] hover:text-white'
                     )}
+                    style={
+                      activa
+                        ? { backgroundColor: `${accentColor}26`, borderColor: `${accentColor}66` }
+                        : undefined
+                    }
                   >
-                    <span
-                      className={cn(
-                        'mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border text-[11px] font-bold',
-                        hecha
-                          ? 'border-brand-success bg-brand-success text-black'
-                          : activa
-                            ? 'text-black'
-                            : 'border-white/20 text-text-muted'
-                      )}
-                      style={activa && !hecha ? { backgroundColor: accentColor, borderColor: accentColor } : undefined}
-                    >
-                      {hecha ? <Check className="h-3.5 w-3.5" /> : i + 1}
+                    <span className="flex w-6 flex-shrink-0 items-center justify-center text-[17px] leading-none">
+                      {l.emoji ?? <span className="font-mono text-[12px] font-bold text-text-muted">{i + 1}</span>}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span
-                        className={cn(
-                          'block text-[13px] leading-snug',
-                          activa ? 'font-bold text-white' : hecha ? 'text-text-muted' : 'text-text-secondary'
-                        )}
-                      >
-                        {l.emoji ? `${l.emoji} ` : ''}
+                      <span className={cn('block text-[13.5px] leading-snug', activa ? 'font-bold' : 'font-medium')}>
                         {l.titulo}
                       </span>
                       {(l.videos.length > 0 || l.porEscribir) && (
-                        <span className="mt-1 flex items-center gap-1 text-[11px] text-text-muted/80">
+                        <span className="mt-0.5 flex items-center gap-1 text-[11px] text-text-muted">
                           {l.porEscribir ? (
                             <>
                               <PenLine className="h-3 w-3" /> Por escribir
@@ -164,6 +151,14 @@ export function LeccionesModulo({
                           )}
                         </span>
                       )}
+                    </span>
+                    <span
+                      className={cn(
+                        'flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border',
+                        hecha ? 'border-brand-success bg-brand-success text-black' : 'border-white/20 text-transparent'
+                      )}
+                    >
+                      <Check className="h-3.5 w-3.5" />
                     </span>
                   </button>
                 </li>
@@ -183,10 +178,29 @@ export function LeccionesModulo({
               >
                 Lección {indice + 1} de {lecciones.length}
               </span>
-              <h2 className="mt-2 font-display text-[26px] font-extrabold leading-tight tracking-[-0.025em]">
-                {leccion.emoji ? `${leccion.emoji} ` : ''}
-                {leccion.titulo}
-              </h2>
+              <div className="mt-2 flex items-start justify-between gap-4">
+                <h2 className="font-display text-[26px] font-extrabold leading-tight tracking-[-0.025em]">
+                  {leccion.emoji ? `${leccion.emoji} ` : ''}
+                  {leccion.titulo}
+                </h2>
+                {!leccion.porEscribir && (
+                  <button
+                    type="button"
+                    onClick={() => alternar(leccion.id, !marcada)}
+                    disabled={pending}
+                    aria-label={marcada ? 'Desmarcar lección' : 'Marcar lección como vista'}
+                    title={marcada ? 'Vista' : 'Marcar como vista'}
+                    className={cn(
+                      'mt-1 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+                      marcada
+                        ? 'border-brand-success bg-brand-success text-black'
+                        : 'border-white/25 text-white/30 hover:border-brand-success hover:text-brand-success'
+                    )}
+                  >
+                    <Check className="h-5 w-5" />
+                  </button>
+                )}
+              </div>
             </div>
 
             {leccion.porEscribir ? (
@@ -224,7 +238,7 @@ export function LeccionesModulo({
                   type="button"
                   onClick={() => anterior && irA(anterior.id)}
                   disabled={!anterior}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-border-strong bg-bg-raised px-4 py-3 text-[13.5px] font-bold text-text-secondary transition-colors hover:text-white disabled:pointer-events-none disabled:opacity-35"
+                  className="btn-secondary"
                 >
                   <ArrowLeft className="h-4 w-4" /> Anterior
                 </button>
@@ -246,7 +260,7 @@ export function LeccionesModulo({
                       type="button"
                       onClick={completarYSeguir}
                       disabled={pending}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-yellow px-5 py-3 text-[14px] font-extrabold text-black transition-colors hover:bg-brand-yellowHover"
+                      className="btn-primary"
                     >
                       {marcada || leccion.porEscribir ? 'Siguiente lección' : 'Marcar como vista y seguir'}
                       <ArrowRight className="h-4 w-4" />
@@ -256,7 +270,7 @@ export function LeccionesModulo({
                       type="button"
                       onClick={() => alternar(leccion.id, true)}
                       disabled={pending}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-yellow px-5 py-3 text-[14px] font-extrabold text-black transition-colors hover:bg-brand-yellowHover"
+                      className="btn-primary"
                     >
                       <Check className="h-4 w-4" /> Marcar como vista
                     </button>

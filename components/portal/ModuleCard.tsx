@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { ArrowUpRight, BookMarked, CheckCircle2, Lock, PlayCircle, Circle, ClipboardCheck } from 'lucide-react';
+import { BookMarked, CheckCircle2, Lock, PlayCircle, Circle, ClipboardCheck } from 'lucide-react';
 import { RevealCard } from '@/components/animated/RevealCard';
+import { portadaDeModulo, romano } from '@/lib/modulos-meta';
 import { cn } from '@/lib/utils';
 import type { ModuleRow } from '@/lib/types';
 
@@ -81,91 +82,104 @@ export function ModuleCard({
   const Icon = meta.icon;
   const locked = status === 'locked';
 
-  const cta =
-    status === 'locked'
-      ? 'Bloqueado'
-      : status === 'completed'
-        ? 'Repasar'
-        : status === 'in_progress'
-          ? 'Continuar'
-          : 'Empezar';
+  const { icono: IconoModulo, corto } = portadaDeModulo(m.slug);
 
-  // Una fila por módulo, en lista vertical numerada: se ven muchos de un
-  // vistazo y se recorre de arriba abajo, como el temario de un curso.
+  // Tarjeta de academia: portada con el ícono del módulo, y debajo su número,
+  // título, descripción y el avance. Tres por fila.
   const contenido = (
     <RevealCard
       variant={theme}
       delay={delay}
       hover={!locked}
-      className={cn('group relative overflow-hidden p-0', locked && 'opacity-75')}
+      className={cn('group relative flex h-full flex-col overflow-hidden p-0', locked && 'opacity-80')}
     >
-      <span
-        aria-hidden
-        className="absolute inset-y-0 left-0 w-1"
-        style={{ backgroundColor: locked ? '#8A8A96' : acento }}
-      />
+      {/* Portada */}
+      <div
+        className="relative aspect-[16/8] overflow-hidden"
+        style={{
+          // Fondo opaco debajo: en el tema claro la tarjeta es blanca y el
+          // degradado, al ser translúcido, saldría desteñido.
+          backgroundColor: '#0B0B14',
+          backgroundImage: locked
+            ? 'linear-gradient(135deg, #3A3A4A 0%, #14141F 100%)'
+            : `radial-gradient(120% 150% at 50% 0%, ${acento} 0%, ${acento}88 40%, #0B0B14 88%)`,
+        }}
+      >
+        <div
+          aria-hidden
+          className="absolute inset-0 opacity-[0.14]"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(135deg, transparent 0 16px, rgba(255,255,255,.5) 16px 17px)',
+          }}
+        />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 py-3.5 pl-5 pr-4 sm:flex-nowrap">
-        {/* Número */}
-        <span
-          className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border font-display text-[19px] font-extrabold"
-          style={
-            locked
-              ? undefined
-              : { color: acento, borderColor: `${acento}55`, backgroundColor: `${acento}14` }
-          }
-        >
-          {locked ? <Lock className="h-[18px] w-[18px] opacity-60" /> : index}
-        </span>
-
-        {/* Título y descripción */}
-        <div className="min-w-0 flex-1 basis-[55%] sm:basis-auto">
-          <h3
-            className={cn(
-              'font-display text-[16px] font-extrabold leading-snug tracking-[-0.015em]',
-              light && 'text-light-text'
-            )}
-          >
-            {m.title}
-          </h3>
-          <p
-            className={cn(
-              'mt-0.5 line-clamp-1 text-[12.5px] leading-snug',
-              light ? 'text-light-text2' : 'text-text-muted'
-            )}
-          >
-            {locked
-              ? bloqueadoPor
-                ? `Se abre al aprobar «${bloqueadoPor}»`
-                : 'Todavía no está disponible'
-              : m.subtitle}
-          </p>
+        <div className="absolute inset-0 flex items-center justify-center pb-5">
+          <span className="relative flex h-[68px] w-[68px] items-center justify-center rounded-2xl border border-white/25 bg-white/[0.12] text-white shadow-[0_10px_30px_-8px_rgba(0,0,0,0.7)] backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+            {locked ? <Lock className="h-7 w-7" strokeWidth={1.6} /> : <IconoModulo className="h-8 w-8" strokeWidth={1.6} />}
+          </span>
         </div>
 
-        {/* Tipo y progreso */}
-        <div className="hidden w-[150px] flex-shrink-0 md:block">
-          {!locked && totalLecciones > 0 ? (
-            <>
-              <div className="mb-1 flex items-baseline justify-between">
-                <span className={cn('text-[11px]', light ? 'text-light-text2' : 'text-text-muted')}>
-                  {leccionesHechas}/{totalLecciones} lecciones
-                </span>
-                <span className="font-mono text-[11px] font-bold" style={{ color: light ? undefined : acento }}>
-                  {pct}%
-                </span>
-              </div>
-              <div className={cn('h-1.5 overflow-hidden rounded-full', light ? 'bg-black/[0.07]' : 'bg-white/[0.07]')}>
-                <div
-                  className="h-full rounded-full transition-[width] duration-500"
-                  style={{ width: `${pct}%`, backgroundColor: acento }}
-                />
-              </div>
-            </>
-          ) : (
-            <span
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/50 px-2.5 py-1 font-mono text-[9.5px] font-medium uppercase tracking-wider text-white backdrop-blur-sm">
+          <Icon className="h-3 w-3" />
+          {meta.label}
+        </span>
+
+        <p className="absolute inset-x-0 bottom-2.5 text-center font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-white/85">
+          <span className="text-white/55">{romano(index)}</span>
+          <span className="mx-2 text-white/35">·</span>
+          {corto}
+        </p>
+      </div>
+
+      {/* Cuerpo */}
+      <div className="flex flex-1 flex-col p-5">
+        <h3
+          className={cn(
+            'font-display text-[17px] font-extrabold leading-snug tracking-[-0.015em]',
+            light && 'text-light-text'
+          )}
+        >
+          <span style={{ color: locked ? undefined : acento }}>{index}.</span> {m.title}
+        </h3>
+        <p
+          className={cn(
+            'mt-1.5 line-clamp-2 text-[13px] leading-relaxed',
+            light ? 'text-light-text2' : 'text-text-secondary'
+          )}
+        >
+          {locked
+            ? bloqueadoPor
+              ? `Se abre al aprobar «${bloqueadoPor}»`
+              : 'Todavía no está disponible'
+            : m.subtitle}
+        </p>
+
+        <div className="mt-auto pt-4">
+          {locked ? (
+            <div
               className={cn(
-                'inline-flex items-center gap-1.5 text-[11.5px] font-medium',
-                light ? 'text-light-muted' : 'text-text-muted'
+                'flex h-7 items-center justify-center gap-1.5 rounded-full text-[11.5px] font-bold',
+                light ? 'bg-black/[0.06] text-light-muted' : 'bg-white/[0.06] text-text-muted'
+              )}
+            >
+              <Lock className="h-3.5 w-3.5" /> Bloqueado
+            </div>
+          ) : totalLecciones > 0 ? (
+            <div className={cn('h-7 overflow-hidden rounded-full', light ? 'bg-black/[0.07]' : 'bg-white/[0.08]')}>
+              <div
+                className="flex h-full min-w-[3.4rem] items-center rounded-full px-3 text-[11.5px] font-extrabold text-white transition-[width] duration-500"
+                style={{ width: `${Math.max(pct, 14)}%`, backgroundColor: acento }}
+              >
+                {pct}%
+              </div>
+            </div>
+          ) : (
+            <div
+              className={cn(
+                'flex h-7 items-center justify-center gap-1.5 rounded-full text-[11.5px] font-bold',
+                light ? 'bg-black/[0.06] text-light-text2' : 'bg-white/[0.06] text-text-secondary'
               )}
             >
               {conTest ? (
@@ -177,36 +191,9 @@ export function ModuleCard({
                   <BookMarked className="h-3.5 w-3.5" /> Consulta
                 </>
               )}
-            </span>
+            </div>
           )}
         </div>
-
-        {/* Estado */}
-        <span
-          className={cn(
-            'hidden flex-shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider lg:inline-flex',
-            light ? meta.light : meta.dark
-          )}
-        >
-          <Icon className="h-3 w-3" />
-          {meta.label}
-        </span>
-
-        {/* Botón */}
-        <span
-          className={cn(
-            'ml-auto inline-flex w-[112px] flex-shrink-0 items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-[13px] font-extrabold transition-colors',
-            locked
-              ? light
-                ? 'bg-black/[0.06] text-light-muted'
-                : 'bg-white/[0.06] text-text-muted'
-              : 'group-hover:brightness-110'
-          )}
-          style={locked ? undefined : { backgroundColor: light ? '#0A0A0D' : acento, color: light ? '#fff' : '#08080B' }}
-        >
-          {cta}
-          {!locked && <ArrowUpRight className="h-3.5 w-3.5" />}
-        </span>
       </div>
     </RevealCard>
   );
@@ -216,7 +203,7 @@ export function ModuleCard({
   }
 
   return (
-    <Link href={`/portal/modulos/${m.slug}`} className="block">
+    <Link href={`/portal/modulos/${m.slug}`} className="block h-full">
       {contenido}
     </Link>
   );

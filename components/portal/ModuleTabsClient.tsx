@@ -15,7 +15,7 @@ import {
   Rocket,
   Video as VideoIcon,
 } from 'lucide-react';
-import { TabsAnimated, TabPanel } from '@/components/animated/TabsAnimated';
+import { TabPanel } from '@/components/animated/TabsAnimated';
 import { InteractiveChecklist } from '@/components/animated/InteractiveChecklist';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
@@ -27,7 +27,9 @@ import type { ModuleResource, ModuleRow, StudentProgress, TestAttemptRow, Theory
 import type { ModuleContent } from '@/lib/modules-content';
 import { VideoPlayer, puedeMedirProgreso } from '@/components/portal/VideoPlayer';
 import { LeccionesModulo } from '@/components/portal/LeccionesModulo';
-import { leccionesDe } from '@/lib/lecciones';
+import { leccionesDe, progresoDeLecciones } from '@/lib/lecciones';
+import { cn } from '@/lib/utils';
+import { Check } from 'lucide-react';
 
 export function ModuleTabsClient({
   module: mod,
@@ -133,21 +135,61 @@ export function ModuleTabsClient({
     });
   }
 
-  const tabs = [
-    { value: 'intro', label: 'Introducción', icon: <Rocket className="h-3.5 w-3.5" /> },
-    { value: 'teoria', label: 'Teoría', icon: <BookOpen className="h-3.5 w-3.5" /> },
+  // Los pasos del módulo, en el orden en que se recorren, con una marca cuando
+  // ya están hechos. Es lo que dice "voy por aquí" de un vistazo.
+  const leccionesPct = progresoDeLecciones(lecciones, (progress?.lessons_done as string[] | null) ?? []);
+  const pasos: { value: string; label: string; icon: React.ReactNode; hecho: boolean }[] = [
+    { value: 'intro', label: 'Introducción', icon: <Rocket className="h-4 w-4" />, hecho: false },
+    { value: 'teoria', label: 'Lecciones', icon: <BookOpen className="h-4 w-4" />, hecho: lecciones.length > 0 && leccionesPct === 100 },
     // La pestaña solo existe si hay un video cargado. Las clases de Juan ya no
-    // se anuncian aquí: la explicación vive en Teoría, y los videos de apoyo
+    // se anuncian aquí: la explicación vive en Lecciones, y los videos de apoyo
     // de otros van dentro de su lección.
-    ...(urlVideo ? [{ value: 'video', label: 'Video', icon: <VideoIcon className="h-3.5 w-3.5" /> }] : []),
-    { value: 'practica', label: 'Práctica', icon: <ClipboardCheck className="h-3.5 w-3.5" /> },
-    ...(content ? [{ value: 'test', label: 'Test', icon: <CheckCircle2 className="h-3.5 w-3.5" /> }] : []),
-    { value: 'recursos', label: 'Recursos', icon: <FileText className="h-3.5 w-3.5" /> },
+    ...(urlVideo ? [{ value: 'video', label: 'Video', icon: <VideoIcon className="h-4 w-4" />, hecho: videoWatched }] : []),
+    { value: 'practica', label: 'Práctica', icon: <ClipboardCheck className="h-4 w-4" />, hecho: checklist.length > 0 && checked.size >= checklist.length },
+    ...(content ? [{ value: 'test', label: 'Test', icon: <CheckCircle2 className="h-4 w-4" />, hecho: Boolean(latestAttempt?.passed) }] : []),
+    { value: 'recursos', label: 'Recursos', icon: <FileText className="h-4 w-4" />, hecho: false },
   ];
 
   return (
     <div>
-      <TabsAnimated tabs={tabs} active={tab} onChange={setTab} accentColor={accentColor} className="mb-8" />
+      <nav aria-label="Pasos del módulo" className="mb-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ol className="flex min-w-max items-stretch gap-2 rounded-2xl border border-border bg-bg-card p-2 shadow-card">
+          {pasos.map((p, i) => {
+            const activo = tab === p.value;
+            return (
+              <li key={p.value} className="flex-1">
+                <button
+                  type="button"
+                  onClick={() => setTab(p.value)}
+                  aria-current={activo ? 'step' : undefined}
+                  className={cn(
+                    'flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors',
+                    activo ? 'text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]' : 'text-text-secondary hover:bg-white/[0.05] hover:text-white'
+                  )}
+                  style={activo ? { background: `linear-gradient(180deg, ${accentColor}, ${accentColor}CC)` } : undefined}
+                >
+                  <span
+                    className={cn(
+                      'flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border text-[12px] font-extrabold',
+                      p.hecho
+                        ? 'border-brand-success bg-brand-success text-black'
+                        : activo
+                          ? 'border-white/40 bg-white/15 text-white'
+                          : 'border-white/15 text-text-muted'
+                    )}
+                  >
+                    {p.hecho ? <Check className="h-3.5 w-3.5" /> : i + 1}
+                  </span>
+                  <span className="flex items-center gap-2 whitespace-nowrap text-[13.5px] font-bold">
+                    {p.icon}
+                    {p.label}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
 
       <TabPanel value="intro" active={tab}>
         <div className="rounded-2xl border border-border bg-bg-card p-8 text-center sm:p-12">

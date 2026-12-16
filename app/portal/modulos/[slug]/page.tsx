@@ -65,6 +65,7 @@ export default async function ModuloDetailPage({ params }: { params: { slug: str
 
       <div className="mb-8">
         <ModuleHero
+          slug={mod.slug}
           title={mod.title}
           introLine1={content?.introLine1 ?? mod.subtitle ?? mod.title}
           introLine2={content?.introLine2}

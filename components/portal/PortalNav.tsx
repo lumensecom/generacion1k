@@ -48,7 +48,7 @@ export function PortalNav({ name, role }: { name: string; role: 'student' | 'adm
           </span>
         </Link>
 
-        <nav className="flex h-full flex-1 items-stretch gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav className="flex h-full flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {links.map(({ href, label, icon: Icon }) => {
             const active = pathname.startsWith(href);
             return (
@@ -56,15 +56,14 @@ export function PortalNav({ name, role }: { name: string; role: 'student' | 'adm
                 key={href}
                 href={href}
                 className={cn(
-                  'relative flex flex-shrink-0 items-center gap-1.5 px-3 text-[12.5px] font-semibold transition-colors',
-                  active ? 'text-white' : 'text-text-muted hover:text-text-secondary'
+                  'relative flex flex-shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-[12.5px] font-semibold transition-colors',
+                  active
+                    ? 'bg-brand-purple/[0.16] text-white ring-1 ring-inset ring-brand-purple/30'
+                    : 'text-text-muted hover:bg-white/[0.04] hover:text-text-secondary'
                 )}
               >
                 <Icon className={cn('h-3.5 w-3.5', active && 'text-brand-purpleLight')} />
                 {label}
-                {active && (
-                  <span className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-brand-purple" />
-                )}
               </Link>
             );
           })}
@@ -72,17 +71,14 @@ export function PortalNav({ name, role }: { name: string; role: 'student' | 'adm
             <Link
               href="/portal/admin"
               className={cn(
-                'relative flex flex-shrink-0 items-center gap-1.5 px-3 text-[12.5px] font-semibold transition-colors',
+                'relative flex flex-shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-[12.5px] font-semibold transition-colors',
                 pathname.startsWith('/portal/admin')
-                  ? 'text-brand-yellow'
-                  : 'text-brand-yellow/70 hover:text-brand-yellow'
+                  ? 'bg-brand-yellow/[0.12] text-brand-yellow ring-1 ring-inset ring-brand-yellow/30'
+                  : 'text-brand-yellow/70 hover:bg-white/[0.04] hover:text-brand-yellow'
               )}
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               Admin
-              {pathname.startsWith('/portal/admin') && (
-                <span className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-brand-yellow" />
-              )}
             </Link>
           )}
         </nav>

@@ -27,14 +27,14 @@
   /* Barras de desplazamiento finas y del mismo tono que el fondo. */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #2f2f3b transparent;
+    scrollbar-color: #34344f transparent;
   }
   *::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
   *::-webkit-scrollbar-thumb {
-    background: #2f2f3b;
+    background: #34344f;
     border-radius: 999px;
     border: 2px solid transparent;
     background-clip: content-box;
@@ -74,6 +74,35 @@
   /* Superficie estándar: opaca, con borde de un píxel y un reflejo arriba. */
   .surface {
     @apply rounded-2xl border border-border bg-bg-card shadow-card;
+  }
+  /* El botón principal de toda la plataforma: violeta, con volumen y brillo
+     arriba. Se usa en las acciones que avanzan (continuar, empezar, guardar). */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[14px] font-extrabold text-white transition-[filter,transform] duration-150;
+    background-image: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 0 0 1px rgba(109, 40, 217, 0.9),
+      0 8px 20px -8px rgba(124, 58, 237, 0.65);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.1);
+  }
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+  .btn-primary:disabled {
+    @apply pointer-events-none opacity-50;
+  }
+  /* El de segunda fila: contorno y fondo de superficie. */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border-strong bg-bg-raised px-4 py-3 text-[13.5px] font-bold text-text-secondary transition-colors;
+  }
+  .btn-secondary:hover {
+    @apply border-brand-purple/50 text-white;
+  }
+  .btn-secondary:disabled {
+    @apply pointer-events-none opacity-40;
   }
   .surface-hover {
     @apply transition-colors duration-200 hover:border-border-strong;

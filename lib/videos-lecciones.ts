@@ -25,9 +25,11 @@ export const VIDEOS_LECCIONES: Record<string, string[]> = {
 
   // ---- 1 · Mentalidad ----
   'mentalidad-pce/que-es-el-modelo-pce-y-por-que-funciona-en-colom': [
+    // Juan — "Paso 1: DROPSHIPPING desde 0 (sin producto ganador)". Es lo primero que se ve.
+    'https://youtu.be/F4z-zhab1HQ',
     // Matías Cardozo — "Guía Completa de cómo empezar en DROPSHIPPING BRANDED".
     // Es de drop branded, pero todo se aplica igual al catálogo público: va
-    // primero porque es la mejor puerta de entrada para quien empieza.
+    // segundo, justo después del de Juan, porque es la mejor puerta de entrada.
     'https://youtu.be/UBFTOuNJ_Qs',
     // Antonia Villa — "Paso a Paso para ganar $10.000 con Ecommerce"
     'https://youtu.be/R7KaudCaym4',
@@ -41,6 +43,8 @@ export const VIDEOS_LECCIONES: Record<string, string[]> = {
 
   // ---- 2 · Producto ganador ----
   'producto-ganador/el-framework-para-elegir-tu-producto-ganador': [
+    // "Cómo crear un producto ganador y ganar 1K/día en 30 días en Dropshipping paso a paso"
+    'https://youtu.be/sNOmBWDb1Vc',
     // Antonia Villa — "Cómo Encontrar Productos Ganadores para Dropshipping 2026"
     'https://youtu.be/o59LjuQ_KSw',
     // "Las Mejores Plataformas para Encontrar Productos Ganadores de Dropshipping en 2026"
@@ -121,6 +125,8 @@ export const VIDEOS_LECCIONES: Record<string, string[]> = {
     'https://youtu.be/CXRDAknGjzg',
   ],
   'primer-creativo/capcut-vs-google-flow-vs-ugc-real': [
+    // "Crea videos de anuncios con IA sin cámara y sin actores"
+    'https://youtu.be/9ZdrFTcLNas',
     // Juan Trim — "Cómo hacer creativos millonarios para escalar"
     'https://youtu.be/48iAH1LEu2I',
     // Felipe Vergara — "TRUCO para tener ANUNCIOS GANADORES en Meta Ads"
@@ -139,6 +145,8 @@ export const VIDEOS_LECCIONES: Record<string, string[]> = {
 
   // ---- 9 · Escalado ----
   'escalado/las-6-reglas-de-oro': [
+    // "CRO: convierte más visitas en ventas sin subir tu presupuesto de pauta"
+    'https://youtu.be/-UXR-wAcYW4',
     // Antonia Villa — "Cap. 9: Cómo hacer campañas de Facebook efectivas"
     'https://youtu.be/QqejXMoUf2k',
     // "Las Métricas Claves para Vivir del Dropshipping con 3 Expertos"
@@ -159,6 +167,22 @@ export const VIDEOS_LECCIONES: Record<string, string[]> = {
   'devoluciones-cs/las-6-palancas-para-reducir-devoluciones': [
     // Iván Caicedo — "Así SUPERAS EL 80% DE EFECTIVIDAD de entregas"
     'https://youtu.be/XLtF3fUrdX8',
+  ],
+  'producto-ganador/donde-buscar-productos': [
+    // Julian Cides — "Cómo encontrar productos con POCA competencia en dropshipping"
+    'https://youtu.be/JNJewb7rh3A',
+  ],
+  'producto-ganador/los-3-tipos-de-productos-que-mejor-convierten-en': [
+    // "El producto que más plata me ha dejado y por qué funcionó"
+    'https://youtu.be/gOUwJt3Jq6A',
+  ],
+  'primer-creativo/que-formato-para-que-angulo': [
+    // Despliegue y creatividad en ads (video propio, en Drive)
+    'https://drive.google.com/file/d/1GS9U-vbfG6gD-2ETGONJayUklEcoTzq_/view',
+  ],
+  'escalado/el-valle-de-la-muerte-del-creativo': [
+    // "Diversidad creativa: el método para que tus anuncios no se quemen"
+    'https://youtu.be/oP75THnAHIs',
   ],
 };
 
