@@ -4,6 +4,8 @@ import { requireSession } from '@/app/portal/actions';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { RitmoSemanal } from '@/components/portal/RitmoSemanal';
 import { ModuleCard } from '@/components/portal/ModuleCard';
+import { AvisoPrueba } from '@/components/portal/AvisoPrueba';
+import { pruebaDe } from '@/lib/prueba-server';
 import { acentoDeModulo } from '@/lib/modulos-meta';
 import { RecorridoMentoria } from '@/components/portal/RecorridoMentoria';
 import { MetricasEstudiante } from '@/components/portal/MetricasEstudiante';
@@ -49,6 +51,8 @@ export default async function InicioPage() {
   ]);
 
   const passedModuleIds = getPassedModuleIds(attempts);
+  const prueba = estudiante ? await pruebaDe(estudiante) : null;
+  const enPrueba = Boolean(estudiante?.trial_start);
   const superados = getModulosSuperados(attempts);
   const stats = computeProgressStats(modules, progress, superados);
   const nombre = session.name.split(' ')[0];
@@ -90,6 +94,8 @@ export default async function InicioPage() {
           Tu panel de <span className="accent-text">Generación 1K</span>
         </h1>
       </section>
+
+      {prueba && <AvisoPrueba prueba={prueba} nombre={session.name} />}
 
       {/* Lo único que tiene que hacer ahora. Primero, grande y sin competencia. */}
       {siguiente && (
@@ -142,6 +148,8 @@ export default async function InicioPage() {
         <MetricasEstudiante m={metricas} />
       </div>
 
+      {/* Las cuentas compartidas son de la mentoría paga, no de la prueba gratis. */}
+      {!enPrueba && (
       <div className="mb-7">
         <CredencialesMentoria
           correo={CORREO_MENTORIA}
@@ -154,6 +162,7 @@ export default async function InicioPage() {
           )}
         />
       </div>
+      )}
 
       <section className="mb-7">
         <RitmoSemanal plan={estudiante?.plan ?? null} />

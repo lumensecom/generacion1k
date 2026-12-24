@@ -10,7 +10,7 @@ const DENTRO = [
   { icon: CalendarDays, titulo: 'Sesiones 1:1', texto: 'Tu agenda con Juan y el seguimiento semana a semana.' },
 ];
 
-export default function PortalAccessPage() {
+export default function PortalAccessPage({ searchParams }: { searchParams: { cerrado?: string } }) {
   return (
     <main className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
       {/* Panel de marca: oscuro y dorado, como la landing. */}
@@ -70,6 +70,13 @@ export default function PortalAccessPage() {
           <p className="mt-2 text-sm leading-relaxed text-light-text2">
             Si tienes tu correo y tu contraseña, entra abajo.
           </p>
+
+          {searchParams.cerrado && (
+            <p className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-[13.5px] leading-snug text-amber-900">
+              Tu acceso está desactivado. Si estabas en la prueba gratis, el plazo terminó antes de
+              llegar al 50%. Escríbele a Juan.
+            </p>
+          )}
 
           <div className="mt-8 rounded-2xl border border-light-border bg-white p-6 shadow-[0_1px_2px_rgba(20,20,60,0.05),0_24px_48px_-24px_rgba(20,20,60,0.18)] sm:p-8">
             <AccessGate />

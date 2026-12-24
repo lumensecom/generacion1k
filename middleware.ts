@@ -17,7 +17,9 @@ import { herramientaAbierta, herramientaDeRuta, puedeUsarSoftware } from '@/lib/
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  if (pathname === '/portal') {
+  // La salida forzosa pasa siempre: si la mandaran a las puertas de abajo,
+  // una cuenta desactivada quedaría dando vueltas.
+  if (pathname === '/portal' || pathname === '/portal/salir') {
     return NextResponse.next();
   }
 

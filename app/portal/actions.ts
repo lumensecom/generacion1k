@@ -4,8 +4,9 @@ import { redirect } from 'next/navigation';
 import { timingSafeEqual } from 'node:crypto';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { setSessionCookie, clearSessionCookie, getSession } from '@/lib/session';
-import { getStudentByEmail, getStudentIntake, logActivity, getPortalConfig } from '@/lib/portal-data';
+import { getStudentByEmail, getStudentById, getStudentIntake, logActivity, getPortalConfig } from '@/lib/portal-data';
 import { verifyPassword } from '@/lib/password';
+import { cerrarSiVencio } from '@/lib/prueba-server';
 
 export interface ActionResult {
   error?: string;
@@ -151,6 +152,14 @@ export async function logoutAction() {
 export async function requireSession() {
   const session = await getSession();
   if (!session) redirect('/portal');
+
+  // La cookie dura 90 días: sin esto, una cuenta desactivada (a mano o por una
+  // prueba vencida) seguiría entrando hasta que caducara.
+  if (session.role !== 'admin') {
+    const student = await getStudentById(session.sid);
+    if (student && (!student.is_active || (await cerrarSiVencio(student)))) redirect('/portal/salir');
+  }
+
   return session;
 }
 

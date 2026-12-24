@@ -122,7 +122,36 @@ export async function updateModuleContent(
 export async function setStudentActive(studentId: string, isActive: boolean) {
   await requireAdmin();
   await supabaseAdmin().from('students').update({ is_active: isActive }).eq('id', studentId);
+  // Reactivar a mano saca de la prueba: si no, una ya vencida volvería a
+  // cerrar la cuenta en cuanto entrara.
+  if (isActive) await supabaseAdmin().from('students').update({ trial_start: null }).eq('id', studentId);
   revalidatePath('/portal/admin');
+  revalidatePath(`/portal/admin/estudiantes/${studentId}`);
+  return {};
+}
+
+/** Activa (o cambia) la prueba gratis: el final se calcula desde esta fecha. */
+export async function activarPrueba(studentId: string, inicio: string) {
+  await requireAdmin();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(inicio) || Number.isNaN(Date.parse(inicio))) {
+    return { error: 'Elige una fecha de inicio válida.' };
+  }
+  const { error } = await supabaseAdmin()
+    .from('students')
+    .update({ trial_start: inicio, is_active: true })
+    .eq('id', studentId);
+  if (error) return { error: 'No se pudo guardar la prueba.' };
+  revalidatePath('/portal/admin');
+  revalidatePath(`/portal/admin/estudiantes/${studentId}`);
+  return {};
+}
+
+export async function quitarPrueba(studentId: string) {
+  await requireAdmin();
+  const { error } = await supabaseAdmin().from('students').update({ trial_start: null }).eq('id', studentId);
+  if (error) return { error: 'No se pudo quitar la prueba.' };
+  revalidatePath('/portal/admin');
+  revalidatePath(`/portal/admin/estudiantes/${studentId}`);
   return {};
 }
 

@@ -19,6 +19,9 @@ import {
   getTestAttempts,
   getSesionesDeEstudiante,
 } from '@/lib/portal-data';
+import { PruebaAdmin } from '@/components/portal/admin/PruebaAdmin';
+import { pruebaDe } from '@/lib/prueba-server';
+import { claveLocal } from '@/lib/agenda';
 import { PlanPagosAdmin } from '@/components/portal/admin/PlanPagosAdmin';
 
 export const metadata = { title: 'Perfil de estudiante | Admin' };
@@ -45,6 +48,7 @@ const activityLabels: Record<string, string> = {
   intake_completed: 'Completó el cuestionario inicial',
   test_passed: 'Aprobó un test',
   test_failed: 'No aprobó un test',
+  trial_closed: 'Se le cerró la prueba gratis (no llegó al 50%)',
 };
 
 function answerLabel(question: { type: string; options?: string[] }, value: TestAnswerValue): string {
@@ -72,6 +76,7 @@ export default async function AdminStudentDetailPage({ params }: { params: { id:
   if (!student) notFound();
 
   const stats = computeProgressStats(modules, progress);
+  const prueba = await pruebaDe(student);
   const waLink = student.phone ? `https://wa.me/${student.phone.replace(/[^0-9]/g, '')}` : null;
 
   const latestAttemptByModule = new Map<string, (typeof testAttempts)[number]>();
@@ -102,9 +107,18 @@ export default async function AdminStudentDetailPage({ params }: { params: { id:
           )}
           <EditarEstudiante student={student} />
           <ResetPassword studentId={student.id} nombre={student.full_name} />
-          <StudentActiveToggle studentId={student.id} isActive={student.is_active} />
+          <StudentActiveToggle key={String(student.is_active)} studentId={student.id} isActive={student.is_active} />
         </div>
       </div>
+
+      <PruebaAdmin
+        key={`${student.trial_start}-${student.is_active}`}
+        studentId={student.id}
+        inicio={student.trial_start}
+        activo={student.is_active}
+        prueba={prueba}
+        hoy={claveLocal(new Date())}
+      />
 
       <div className="mb-10 grid grid-cols-3 gap-4">
         <div className="rounded-2xl border border-border bg-bg-card p-5 text-center">

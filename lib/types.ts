@@ -19,6 +19,8 @@ export interface Student {
   last_login_at: string | null;
   is_active: boolean;
   personal_notes: string | null;
+  /** Inicio de la prueba gratis (AAAA-MM-DD); null = no está en prueba. */
+  trial_start: string | null;
   /** Hash scrypt; null si la cuenta todavía entra por clave de acceso. */
   password_hash: string | null;
   password_set_at: string | null;
@@ -126,6 +128,7 @@ export interface ActivityLogRow {
     | 'module_completed'
     | 'intake_completed'
     | 'onboarding_video_watched'
+    | 'trial_closed'
     | 'test_passed'
     | 'test_failed';
   metadata: Record<string, unknown> | null;

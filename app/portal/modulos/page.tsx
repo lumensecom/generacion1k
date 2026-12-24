@@ -6,10 +6,13 @@ import { ModuleCard } from '@/components/portal/ModuleCard';
 import { PestanasPrograma } from '@/components/portal/PestanasPrograma';
 import { getModuleContent } from '@/lib/modules-content';
 import { leccionesDe } from '@/lib/lecciones';
+import { AvisoPrueba } from '@/components/portal/AvisoPrueba';
+import { pruebaDe } from '@/lib/prueba-server';
 import { acentoDeModulo } from '@/lib/modulos-meta';
 import { INTENTOS_PARA_AVANZAR } from '@/lib/intentos';
 import {
   exigeTest,
+  getStudentById,
   getModules,
   getStudentProgress,
   computeProgressStats,
@@ -36,6 +39,8 @@ export default async function ModulosPage() {
     getTestAttempts(session.sid),
   ]);
   const superados = getModulosSuperados(attempts);
+  const estudiante = await getStudentById(session.sid);
+  const prueba = estudiante ? await pruebaDe(estudiante) : null;
   const esAdmin = session.role === 'admin';
   const stats = computeProgressStats(modules, progress, superados);
   const actual = stats.currentModule;
@@ -53,6 +58,8 @@ export default async function ModulosPage() {
           {INTENTOS_PARA_AVANZAR} intentos el siguiente se abre igual: nadie se queda atascado.
         </p>
       </div>
+
+      {prueba && <AvisoPrueba prueba={prueba} nombre={session.name} />}
 
       {/* Dónde vas */}
       <div className="mb-8 grid gap-4 lg:grid-cols-[1fr_1.2fr]">

@@ -598,6 +598,7 @@ export type Database = {
       };
       students: {
         Row: {
+          trial_start: string | null
           onboarding_video_at: string | null
           sessions_total: number | null
           plan_started_at: string | null
@@ -623,6 +624,7 @@ export type Database = {
           role: string;
         };
         Insert: {
+          trial_start?: string | null
           onboarding_video_at?: string | null
           sessions_total?: number | null
           plan_started_at?: string | null
@@ -648,6 +650,7 @@ export type Database = {
           role?: string;
         };
         Update: {
+          trial_start?: string | null
           onboarding_video_at?: string | null
           sessions_total?: number | null
           plan_started_at?: string | null

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Users, UserPlus, UserX, Flame } from 'lucide-react';
 import { requireSession } from '@/app/portal/actions';
+import { revisarPruebas } from '@/lib/prueba-server';
 import { PortalShell } from '@/components/portal/PortalShell';
 import { AdminTabs } from '@/components/portal/admin/AdminTabs';
 import { StudentsTable } from '@/components/portal/admin/StudentsTable';
@@ -28,6 +29,8 @@ export const metadata = { title: 'Admin | Portal Generación 1K' };
 
 export default async function AdminPage() {
   const session = await requireSession();
+  // Antes de listar: las pruebas vencidas se cierran, para que lo que se ve sea cierto.
+  await revisarPruebas(await getAllStudents());
   const [summary, students, modules, accessCode, isActive, generation, videoBienvenida, preguntas, reuniones, clases, encuesta, proximasSesiones] =
     await Promise.all([
       getAdminSummary(),
