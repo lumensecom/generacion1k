@@ -677,6 +677,12 @@ export type Database = {
         };
         Relationships: [];
       };
+      event_registrations: {
+        Row: { id: string; name: string; phone: string | null; created_at: string };
+        Insert: { id?: string; name: string; phone?: string | null; created_at?: string };
+        Update: { id?: string; name?: string; phone?: string | null; created_at?: string };
+        Relationships: [];
+      };
       sw_ajustes: {
         Row: {
           contexto_marca: string | null;

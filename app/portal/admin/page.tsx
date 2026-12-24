@@ -53,6 +53,9 @@ export default async function AdminPage() {
 
   const resumen = (
     <div className="space-y-8">
+      <Link href="/portal/admin/registros" className="inline-block text-sm font-semibold text-brand-yellow hover:underline">
+        Ver registros de la llamada abierta (/regalo) →
+      </Link>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[
           { label: 'Estudiantes activos', value: summary.totalStudents, icon: Users, color: 'text-brand-purpleLight' },

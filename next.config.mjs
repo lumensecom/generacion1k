@@ -1,5 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // El subdominio de la tarjeta de regalo abre directo /regalo.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: '/',
+          has: [{ type: 'host', value: 'regalo-generacion1k.vercel.app' }],
+          destination: '/regalo',
+        },
+      ],
+    };
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'res.cloudinary.com' },
